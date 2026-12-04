@@ -19,33 +19,74 @@
         </a>
       </header>
       <main class="student-content student-page">
-        <section class="assignment-toolbar" aria-label="Assignment filters">
-          <button type="button" class="is-active" data-assignment-filter="all">All</button>
-          <button type="button" data-assignment-filter="pending">Pending</button>
-          <button type="button" data-assignment-filter="submitted">Submitted</button>
-          <button type="button" data-assignment-filter="overdue">Overdue</button>
+        <section class="assignment-controls" aria-label="Assignment filters">
+          <div class="assignment-toolbar" aria-label="Filter by assignment status">
+            <button type="button" class="is-active" aria-pressed="true" data-assignment-filter="all">All</button>
+            <button type="button" aria-pressed="false" data-assignment-filter="ongoing">Ongoing</button>
+            <button type="button" aria-pressed="false" data-assignment-filter="expired">Expired</button>
+            <button type="button" aria-pressed="false" data-assignment-filter="marked">Marked</button>
+          </div>
+          <label class="assignment-course-filter">
+            <span class="visually-hidden">Filter by course unit</span>
+            <select class="dropdown-select" data-assignment-course>
+              <option value="all">All course units</option>
+              <option value="CSN 2101">CSN 2101 · Computer Networks</option>
+              <option value="DBS 2301">DBS 2301 · Database Systems</option>
+              <option value="SWE 2202">SWE 2202 · Software Engineering</option>
+            </select>
+          </label>
         </section>
 
         <section class="assignment-list" data-assignment-list>
-          <article class="assignment-card" data-assignment-status="pending">
-            <div class="assignment-card__status assignment-card__status--pending"><i class="fas fa-clock"></i><span>Pending</span></div>
+          <a class="assignment-card" href="/pages/course-materials/?resource=csn-2101-network-topology-exercise" data-assignment-status="ongoing" data-course-unit="CSN 2101">
+            <div class="assignment-card__status assignment-card__status--ongoing"><i class="fas fa-clock" aria-hidden="true"></i><span>Ongoing</span></div>
+            <div class="assignment-card__main"><span class="assignment-card__code">CSN 2101</span><h2>Network topology exercise</h2><p>Computer Networks</p></div>
+            <div class="assignment-card__meta"><span>Due</span><strong>12 Dec, 23:59</strong></div>
+          </a>
+          <a class="assignment-card" href="/pages/course-materials/?resource=csn-2101-subnetting-report" data-assignment-status="expired" data-course-unit="CSN 2101">
+            <div class="assignment-card__status assignment-card__status--expired"><i class="fas fa-hourglass-end" aria-hidden="true"></i><span>Expired</span></div>
             <div class="assignment-card__main"><span class="assignment-card__code">CSN 2101</span><h2>Subnetting report</h2><p>Computer Networks</p></div>
-            <div class="assignment-card__due"><span>Due</span><strong>28 Nov, 23:59</strong></div>
-            <button type="button" class="assignment-card__action">Open</button>
-          </article>
-          <article class="assignment-card" data-assignment-status="submitted">
-            <div class="assignment-card__status assignment-card__status--submitted"><i class="fas fa-check"></i><span>Submitted</span></div>
+            <div class="assignment-card__meta"><span>Deadline passed</span><strong>28 Nov, 23:59</strong></div>
+          </a>
+          <a class="assignment-card" href="/pages/course-materials/?resource=csn-2101-ipv4-addressing-quiz" data-assignment-status="marked" data-course-unit="CSN 2101">
+            <div class="assignment-card__status assignment-card__status--marked"><i class="fas fa-circle-check" aria-hidden="true"></i><span>Marked</span></div>
+            <div class="assignment-card__main"><span class="assignment-card__code">CSN 2101</span><h2>IPv4 addressing quiz</h2><p>Computer Networks</p></div>
+            <div class="assignment-card__meta assignment-card__meta--score" aria-label="Score 18 out of 20, 90 percent">
+              <span>Score</span>
+              <strong>18 / 20</strong>
+              <small>90%</small>
+            </div>
+          </a>
+          <a class="assignment-card" href="/pages/course-materials/?resource=dbs-2301-sql-design-practical" data-assignment-status="ongoing" data-course-unit="DBS 2301">
+            <div class="assignment-card__status assignment-card__status--ongoing"><i class="fas fa-clock" aria-hidden="true"></i><span>Ongoing</span></div>
             <div class="assignment-card__main"><span class="assignment-card__code">DBS 2301</span><h2>SQL design practical</h2><p>Database Systems</p></div>
-            <div class="assignment-card__due"><span>Submitted</span><strong>21 Nov, 18:42</strong></div>
-            <button type="button" class="assignment-card__action">View</button>
-          </article>
-          <article class="assignment-card" data-assignment-status="overdue">
-            <div class="assignment-card__status assignment-card__status--overdue"><i class="fas fa-triangle-exclamation"></i><span>Overdue</span></div>
+            <div class="assignment-card__meta"><span>Due</span><strong>18 Dec, 23:59</strong></div>
+          </a>
+          <a class="assignment-card" href="/pages/course-materials/?resource=dbs-2301-er-modelling-test" data-assignment-status="marked" data-course-unit="DBS 2301">
+            <div class="assignment-card__status assignment-card__status--marked"><i class="fas fa-circle-check" aria-hidden="true"></i><span>Marked</span></div>
+            <div class="assignment-card__main"><span class="assignment-card__code">DBS 2301</span><h2>ER modelling test</h2><p>Database Systems</p></div>
+            <div class="assignment-card__meta assignment-card__meta--score" aria-label="Score 42 out of 50, 84 percent">
+              <span>Score</span>
+              <strong>42 / 50</strong>
+              <small>84%</small>
+            </div>
+          </a>
+          <a class="assignment-card" href="/pages/course-materials/?resource=swe-2202-requirements-document" data-assignment-status="expired" data-course-unit="SWE 2202">
+            <div class="assignment-card__status assignment-card__status--expired"><i class="fas fa-hourglass-end" aria-hidden="true"></i><span>Expired</span></div>
             <div class="assignment-card__main"><span class="assignment-card__code">SWE 2202</span><h2>Requirements document</h2><p>Software Engineering</p></div>
-            <div class="assignment-card__due"><span>Due</span><strong>18 Nov, 23:59</strong></div>
-            <button type="button" class="assignment-card__action">Open</button>
-          </article>
+            <div class="assignment-card__meta"><span>Deadline passed</span><strong>18 Nov, 23:59</strong></div>
+          </a>
+          <a class="assignment-card" href="/pages/course-materials/?resource=swe-2202-use-case-analysis" data-assignment-status="marked" data-course-unit="SWE 2202">
+            <div class="assignment-card__status assignment-card__status--marked"><i class="fas fa-circle-check" aria-hidden="true"></i><span>Marked</span></div>
+            <div class="assignment-card__main"><span class="assignment-card__code">SWE 2202</span><h2>Use case analysis</h2><p>Software Engineering</p></div>
+            <div class="assignment-card__meta assignment-card__meta--score" aria-label="Score 27 out of 30, 90 percent">
+              <span>Score</span>
+              <strong>27 / 30</strong>
+              <small>90%</small>
+            </div>
+          </a>
         </section>
+        <p class="assignment-empty" data-assignment-empty hidden>No assignments match these filters.</p>
       </main>
     </div>
   </div>

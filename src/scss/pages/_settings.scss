@@ -52,11 +52,27 @@
   transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
 }
 
-.settings-theme-option:hover,
-.settings-theme-option.is-active {
+.settings-theme-option:hover {
   transform: translateY(-1px);
   border-color: rgba(79, 158, 255, 0.42);
-  background: var(--portal-surface-raised);
+  background: var(--bg-hover);
+  color: var(--text-interaction);
+}
+
+body.light-mode .settings-theme-option:hover {
+  background: var(--glass-bg);
+  box-shadow: var(--card-hover-shadow);
+}
+
+.settings-theme-option.is-active {
+  border-color: rgba(79, 158, 255, 0.42);
+  background: var(--card-active-background);
+  color: var(--text-interaction);
+}
+
+body.light-mode .settings-theme-option.is-active {
+  background: var(--card-active-background);
+  box-shadow: var(--card-hover-shadow);
 }
 
 .settings-theme-option strong,

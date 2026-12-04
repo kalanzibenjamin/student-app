@@ -14,15 +14,15 @@
   
   &:hover {
     transform: translateY(-5px);
-    background: rgba(255, 255, 255, 0.14);
+    background: var(--bg-hover);
     border-color: rgba(255, 255, 255, 0.35);
     box-shadow: 0 40px 80px rgba(0, 0, 0, 0.3);
   }
   
   body.light-mode &:hover {
-    background: rgba(255, 255, 255, 0.6);
+    background: var(--glass-bg);
     border-color: rgba(255, 255, 255, 0.8);
-    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.15);
+    box-shadow: var(--card-hover-shadow);
   }
   
   @media (max-width: $breakpoint-md) {
@@ -51,12 +51,13 @@
   &:hover {
     transform: translateY(-5px);
     border-color: rgba(255, 255, 255, 0.35);
-    background: rgba(255, 255, 255, 0.12);
+    background: var(--bg-hover);
   }
   
   body.light-mode &:hover {
-    background: rgba(255, 255, 255, 0.6);
+    background: var(--glass-bg);
     border-color: rgba(255, 255, 255, 0.8);
+    box-shadow: var(--card-hover-shadow);
   }
   
   .feature-icon {
@@ -106,12 +107,13 @@
   &:hover {
     transform: translateY(-5px);
     border-color: rgba(255, 255, 255, 0.35);
-    background: rgba(255, 255, 255, 0.12);
+    background: var(--bg-hover);
   }
   
   body.light-mode &:hover {
-    background: rgba(255, 255, 255, 0.6);
+    background: var(--glass-bg);
     border-color: rgba(255, 255, 255, 0.8);
+    box-shadow: var(--card-hover-shadow);
   }
   
   i.fa-quote-left {
@@ -166,18 +168,23 @@
   
   &:hover {
     transform: translateY(-5px);
-    background: rgba(255, 255, 255, 0.14);
+    background: var(--bg-hover);
     border-color: rgba(255, 255, 255, 0.35);
   }
   
   body.light-mode &:hover {
-    background: rgba(255, 255, 255, 0.6);
+    background: var(--glass-bg);
     border-color: rgba(255, 255, 255, 0.8);
+    box-shadow: var(--card-hover-shadow);
   }
   
   &:active {
     transform: scale(0.98);
     transition: transform 0.05s ease;
+  }
+
+  body.light-mode &:active {
+    background: var(--card-active-background);
   }
   
   h3 {
@@ -310,13 +317,14 @@
   
   &:hover .glass-card {
     transform: translateY(-5px);
-    background: rgba(255, 255, 255, 0.14);
+    background: var(--bg-hover);
     border-color: rgba(255, 255, 255, 0.35);
   }
   
   body.light-mode &:hover .glass-card {
-    background: rgba(255, 255, 255, 0.6);
+    background: var(--glass-bg);
     border-color: rgba(255, 255, 255, 0.8);
+    box-shadow: var(--card-hover-shadow);
   }
 }
 

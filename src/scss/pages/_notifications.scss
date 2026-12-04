@@ -32,8 +32,8 @@
 }
 
 .notification-filters button.is-active {
-  color: var(--portal-text);
-  background: var(--portal-surface-raised);
+  color: var(--text-interaction);
+  background: var(--bg-active);
 }
 
 .notification-mark-all {
@@ -75,7 +75,13 @@
 
 .notification-item:hover {
   border-color: rgba(79, 158, 255, 0.42);
+  background: var(--bg-hover);
   transform: translateY(-1px);
+}
+
+body.light-mode .notification-item:hover {
+  background: var(--glass-bg);
+  box-shadow: var(--card-hover-shadow);
 }
 
 .notification-item__icon {

@@ -89,7 +89,7 @@ a:not(.no-style) {
   transition: $transition-fast;
   
   &:hover {
-    color: $color-accent-purple;
+    color: var(--text-interaction);
     text-decoration: underline;
   }
   

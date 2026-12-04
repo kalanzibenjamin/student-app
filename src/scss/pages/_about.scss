@@ -141,6 +141,13 @@
   &:hover {
     transform: translateY(-3px);
     border-color: rgba(255, 255, 255, 0.3);
+    background: var(--bg-hover);
+    color: var(--text-interaction);
+  }
+
+  body.light-mode &:hover {
+    background: var(--glass-bg);
+    box-shadow: var(--card-hover-shadow);
   }
   
   .creator-avatar {

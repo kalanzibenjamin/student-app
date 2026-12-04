@@ -12,17 +12,157 @@
     <div data-student-navigation></div>
     <div class="student-main">
       <header class="student-topbar">
-        <div><p class="student-kicker">Support</p><h1>Help &amp; Support</h1></div>
-        <a class="student-notification-link" href="/pages/notifications/" aria-label="Notifications"><i class="fas fa-bell" aria-hidden="true"></i></a>
+        <h1>Help &amp; Support</h1>
+        <a class="student-notification-link" href="/pages/notifications/" aria-label="Notifications">
+          <i class="fas fa-bell" aria-hidden="true"></i>
+        </a>
       </header>
-      <main class="student-content student-page">
-        <section class="student-page__intro"><div><h2>How can we help?</h2><p>Find guidance for common student portal tasks.</p></div></section>
-        <section class="student-grid student-grid--two">
-          <article class="student-card"><h2>Sign-in help</h2><p class="student-muted">Use your university-issued student ID or email. Contact your faculty if your account has not been activated.</p></article>
-          <article class="student-card"><h2>Attendance help</h2><p class="student-muted">Check in only during an active class session and allow location access only when required.</p></article>
-          <article class="student-card"><h2>Course materials</h2><p class="student-muted">Materials are organized by the course units in your timetable.</p></article>
-          <article class="student-card"><h2>Contact support</h2><p class="student-muted">University support contact details will be added here.</p></article>
+      <main class="student-content student-page help-page">
+        <section class="help-intro" aria-labelledby="help-intro-title">
+          <div>
+            <p class="student-kicker">Student guide</p>
+            <h2 id="help-intro-title">How can we help?</h2>
+            <p>Find your way around the portal and get quick answers to common questions.</p>
+          </div>
+          <label class="help-search">
+            <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+            <span class="visually-hidden">Search frequently asked questions</span>
+            <input type="search" data-help-search placeholder="Search frequently asked questions…" autocomplete="off">
+            <button type="button" data-help-clear aria-label="Clear search" hidden>
+              <i class="fas fa-xmark" aria-hidden="true"></i>
+            </button>
+          </label>
         </section>
+
+        <section aria-labelledby="help-pages-title">
+          <div class="help-section-heading">
+            <div><p class="student-kicker">Explore</p><h2 id="help-pages-title">Go to a portal page</h2></div>
+          </div>
+          <div class="help-link-grid">
+            <a class="student-card help-link-card" href="/pages/course-materials/">
+              <span class="help-link-card__icon"><i class="fas fa-folder-open" aria-hidden="true"></i></span>
+              <span><strong>Course materials</strong><small>Find notes, readings, and other resources.</small></span>
+              <i class="fas fa-arrow-right help-link-card__arrow" aria-hidden="true"></i>
+            </a>
+            <a class="student-card help-link-card" href="/pages/assignments/">
+              <span class="help-link-card__icon help-link-card__icon--purple"><i class="fas fa-book" aria-hidden="true"></i></span>
+              <span><strong>Assignments</strong><small>Review assignment information and due dates.</small></span>
+              <i class="fas fa-arrow-right help-link-card__arrow" aria-hidden="true"></i>
+            </a>
+            <a class="student-card help-link-card" href="/pages/attendance/">
+              <span class="help-link-card__icon help-link-card__icon--green"><i class="fas fa-calendar-check" aria-hidden="true"></i></span>
+              <span><strong>Attendance</strong><small>View attendance information for your classes.</small></span>
+              <i class="fas fa-arrow-right help-link-card__arrow" aria-hidden="true"></i>
+            </a>
+            <a class="student-card help-link-card" href="/pages/schedule/">
+              <span class="help-link-card__icon help-link-card__icon--amber"><i class="fas fa-calendar-days" aria-hidden="true"></i></span>
+              <span><strong>Schedule</strong><small>Check your timetable and upcoming classes.</small></span>
+              <i class="fas fa-arrow-right help-link-card__arrow" aria-hidden="true"></i>
+            </a>
+          </div>
+        </section>
+
+        <section class="help-faq-section" aria-labelledby="help-faq-title">
+          <div class="help-section-heading">
+            <div><p class="student-kicker">Quick answers</p><h2 id="help-faq-title">Frequently asked questions</h2></div>
+            <p class="help-result-count" data-help-result-count aria-live="polite">Showing 7 questions</p>
+          </div>
+          <div class="help-faq-list" data-help-faq-list>
+            <article class="student-card help-faq-item" data-help-faq>
+              <p class="help-faq-item__category">Getting started</p>
+              <h3>
+                <button class="help-faq-question" type="button" aria-expanded="false" aria-controls="help-answer-dashboard">
+                  Where should I start in the portal?
+                  <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                </button>
+              </h3>
+              <div class="help-faq-answer" id="help-answer-dashboard" hidden>
+                <p>Start from the Dashboard for an overview, then use the navigation menu to open materials, assignments, attendance, or your schedule.</p>
+              </div>
+            </article>
+            <article class="student-card help-faq-item" data-help-faq>
+              <p class="help-faq-item__category">Course materials</p>
+              <h3>
+                <button class="help-faq-question" type="button" aria-expanded="false" aria-controls="help-answer-materials">
+                  Where can I find course materials?
+                  <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                </button>
+              </h3>
+              <div class="help-faq-answer" id="help-answer-materials" hidden>
+                <p>Open Course Materials from the navigation menu. Resources are grouped by course unit. The available items on this static demo are examples.</p>
+              </div>
+            </article>
+            <article class="student-card help-faq-item" data-help-faq>
+              <p class="help-faq-item__category">Assignments</p>
+              <h3>
+                <button class="help-faq-question" type="button" aria-expanded="false" aria-controls="help-answer-assignments">
+                  Can I submit an assignment through this portal?
+                  <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                </button>
+              </h3>
+              <div class="help-faq-answer" id="help-answer-assignments" hidden>
+                <p>No. This is a static demo, so assignment submission and other live student services are not available here.</p>
+              </div>
+            </article>
+            <article class="student-card help-faq-item" data-help-faq>
+              <p class="help-faq-item__category">Attendance</p>
+              <h3>
+                <button class="help-faq-question" type="button" aria-expanded="false" aria-controls="help-answer-attendance">
+                  Where do I check my attendance?
+                  <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                </button>
+              </h3>
+              <div class="help-faq-answer" id="help-answer-attendance" hidden>
+                <p>Open Attendance from the navigation menu to view the attendance page. The information shown in this demo may be sample data.</p>
+              </div>
+            </article>
+            <article class="student-card help-faq-item" data-help-faq>
+              <p class="help-faq-item__category">Schedule</p>
+              <h3>
+                <button class="help-faq-question" type="button" aria-expanded="false" aria-controls="help-answer-schedule">
+                  Where can I see my timetable?
+                  <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                </button>
+              </h3>
+              <div class="help-faq-answer" id="help-answer-schedule" hidden>
+                <p>Open Schedule from the navigation menu. If a class or time is missing, remember that this static demo is not connected to a live university timetable.</p>
+              </div>
+            </article>
+            <article class="student-card help-faq-item" data-help-faq>
+              <p class="help-faq-item__category">Profile &amp; settings</p>
+              <h3>
+                <button class="help-faq-question" type="button" aria-expanded="false" aria-controls="help-answer-settings">
+                  How do I change the theme or profile details?
+                  <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                </button>
+              </h3>
+              <div class="help-faq-answer" id="help-answer-settings" hidden>
+                <p>Use Settings to change portal preferences such as the theme. Profile information in this demo is illustrative and may not be editable or saved to a university account.</p>
+              </div>
+            </article>
+            <article class="student-card help-faq-item" data-help-faq>
+              <p class="help-faq-item__category">Support</p>
+              <h3>
+                <button class="help-faq-question" type="button" aria-expanded="false" aria-controls="help-answer-contact">
+                  Who should I contact if I need real account support?
+                  <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                </button>
+              </h3>
+              <div class="help-faq-answer" id="help-answer-contact" hidden>
+                <p>Contact your faculty or the university IT help desk using the official contact details provided by the university. This demo does not send support requests.</p>
+              </div>
+            </article>
+          </div>
+          <p class="help-empty" data-help-empty hidden>No help topics match your search. Try another word.</p>
+        </section>
+
+        <aside class="student-card help-demo-notice" aria-label="About this demo">
+          <span class="help-demo-notice__icon"><i class="fas fa-circle-info" aria-hidden="true"></i></span>
+          <div>
+            <h2>About this student portal demo</h2>
+            <p>This site is a static preview. Pages may show sample information and do not connect to live university services.</p>
+          </div>
+        </aside>
       </main>
     </div>
   </div>

@@ -187,13 +187,14 @@
   }
   
   &:hover {
-    background: rgba(255, 255, 255, 0.16);
+    background: var(--bg-hover);
     transform: translateY(-2px);
     border-color: rgba(255, 255, 255, 0.35);
+    color: var(--text-interaction);
   }
   
   body.light-mode &:hover {
-    background: rgba(255, 255, 255, 0.6);
+    background: var(--bg-hover);
     border-color: rgba(255, 255, 255, 0.8);
   }
   
@@ -279,7 +280,7 @@
     transition: $transition-fast;
     
     &:hover {
-      color: $color-accent-blue;
+      color: var(--text-interaction);
       text-decoration: underline;
     }
   }
@@ -313,7 +314,7 @@
     color: $color-accent-blue;
     
     &:hover {
-      color: $color-accent-purple;
+      color: var(--text-interaction);
     }
   }
   
@@ -336,7 +337,7 @@
 
   &:hover,
   &:focus-visible {
-    color: $color-accent-purple;
+    color: var(--text-interaction);
     text-decoration: underline;
     transform: translateY(-1px);
   }

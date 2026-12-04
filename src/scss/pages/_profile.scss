@@ -164,7 +164,13 @@
 .profile-settings-actions a:hover {
   transform: translateY(-1px);
   border-color: rgba(79, 158, 255, 0.42);
-  background: var(--portal-surface-raised);
+  background: var(--bg-hover);
+  color: var(--text-interaction);
+}
+
+body.light-mode .profile-settings-actions a:hover {
+  background: var(--glass-bg);
+  box-shadow: var(--card-hover-shadow);
 }
 
 .profile-settings-actions a > i:first-child {

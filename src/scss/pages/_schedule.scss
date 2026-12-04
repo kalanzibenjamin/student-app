@@ -254,8 +254,8 @@ html[data-theme="light"] .schedule-class--purple {
 
   .schedule-days button.is-active {
     border-color: rgba(79, 158, 255, 0.45);
-    color: var(--portal-text);
-    background: var(--portal-surface-raised);
+    color: var(--text-interaction);
+    background: var(--bg-active);
   }
 
   .schedule-card {

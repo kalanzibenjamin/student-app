@@ -1,14 +1,30 @@
 const schedulePage = document.querySelector('[data-page="student-schedule"]');
 
 if (schedulePage) {
-  const weekLabel = schedulePage.querySelector('[data-week-label]');
+  const rangeLabel = schedulePage.querySelector('[data-range-label]');
   const currentTime = schedulePage.querySelector('[data-current-time]');
   const dayButtons = [...schedulePage.querySelectorAll('[data-day]')];
-  const scheduleColumns = [...schedulePage.querySelectorAll('[data-schedule-day]')];
-  let weekOffset = 0;
+  let scheduleColumns = [...schedulePage.querySelectorAll('[data-schedule-day]')];
+  const scheduleGrid = schedulePage.querySelector('.schedule-grid');
+  const weekdayColumns = new Map(scheduleColumns.map((column, index) => [index + 1, column]));
+  const weekdayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const weekendColumns = [createEmptyColumn(), createEmptyColumn()];
+  let rangeStart = new Date(2026, 10, 23);
   let activeDay = 0;
 
-  const baseMonday = new Date(2026, 10, 23);
+  function createEmptyColumn() {
+    const column = document.createElement('div');
+    const header = document.createElement('header');
+    const dayName = document.createElement('span');
+    const date = document.createElement('strong');
+    const slots = document.createElement('div');
+
+    column.className = 'schedule-column';
+    slots.className = 'schedule-slots';
+    header.append(dayName, date);
+    column.append(header, slots);
+    return column;
+  }
 
   function updateCurrentTime() {
     if (!currentTime) return;
@@ -22,33 +38,43 @@ if (schedulePage) {
     });
   }
 
-  function formatWeek(offset) {
-    const monday = new Date(baseMonday);
-    monday.setDate(monday.getDate() + offset * 7);
-    const friday = new Date(monday);
-    friday.setDate(friday.getDate() + 4);
-
-    const start = monday.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-    const end = friday.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  function formatRange(startDate) {
+    const endDate = new Date(startDate);
+    endDate.setDate(endDate.getDate() + 4);
+    const crossesYear = startDate.getFullYear() !== endDate.getFullYear();
+    const start = startDate.toLocaleDateString('en-US', {
+      month: 'short',
+      day: 'numeric',
+      ...(crossesYear && { year: 'numeric' }),
+    });
+    const end = endDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
     return `${start} - ${end}`;
   }
 
-  function updateWeek() {
-    weekLabel.textContent = formatWeek(weekOffset);
-
-    const monday = new Date(baseMonday);
-    monday.setDate(monday.getDate() + weekOffset * 7);
+  function updateRange() {
+    rangeLabel.textContent = formatRange(rangeStart);
+    const visibleColumns = [];
+    let weekendColumnIndex = 0;
 
     dayButtons.forEach((button, index) => {
-      const date = new Date(monday);
+      const date = new Date(rangeStart);
       date.setDate(date.getDate() + index);
+      const dayIndex = date.getDay();
+      const dayName = weekdayNames[dayIndex];
       button.querySelector('strong').textContent = String(date.getDate()).padStart(2, '0');
+      button.querySelector('span').textContent = dayName.slice(0, 3);
+
+      const column = weekdayColumns.get(dayIndex) || weekendColumns[weekendColumnIndex++];
+      column.dataset.scheduleDay = String(index);
+      column.querySelector('header span').textContent = dayName;
+      column.querySelector('header strong').textContent = String(date.getDate()).padStart(2, '0');
+      visibleColumns.push(column);
     });
 
-    scheduleColumns.forEach((column, index) => {
-      column.querySelector('header strong').textContent =
-        String(new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + index).getDate()).padStart(2, '0');
-    });
+    weekdayColumns.forEach((column) => column.remove());
+    weekendColumns.forEach((column) => column.remove());
+    scheduleGrid.append(...visibleColumns);
+    scheduleColumns = visibleColumns;
   }
 
   function setActiveDay(index) {
@@ -66,18 +92,22 @@ if (schedulePage) {
     button.addEventListener('click', () => setActiveDay(Number(button.dataset.day)));
   });
 
-  schedulePage.querySelectorAll('[data-week-action]').forEach((button) => {
+  schedulePage.querySelectorAll('[data-range-action]').forEach((button) => {
     button.addEventListener('click', () => {
-      const action = button.dataset.weekAction;
-      if (action === 'previous') weekOffset -= 1;
-      if (action === 'next') weekOffset += 1;
-      if (action === 'today') weekOffset = 0;
-      updateWeek();
+      const action = button.dataset.rangeAction;
+      if (action === 'previous') rangeStart.setDate(rangeStart.getDate() - 1);
+      if (action === 'next') rangeStart.setDate(rangeStart.getDate() + 1);
+      if (action === 'today') {
+        rangeStart = new Date();
+        rangeStart.setHours(0, 0, 0, 0);
+      }
+      updateRange();
+      setActiveDay(activeDay);
     });
   });
 
+  updateRange();
   setActiveDay(activeDay);
-  updateWeek();
   updateCurrentTime();
   window.setInterval(updateCurrentTime, 1000);
 }

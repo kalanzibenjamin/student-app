@@ -1,0 +1,180 @@
+.collaboration-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  border-color: color-mix(in srgb, var(--portal-accent) 28%, var(--portal-border));
+}
+
+.collaboration-notice > i {
+  margin-top: 0.15rem;
+  color: var(--portal-accent);
+}
+
+.collaboration-notice p {
+  margin: 0;
+  color: var(--portal-muted);
+  line-height: 1.55;
+}
+
+.collaboration-section-heading {
+  margin-bottom: 1rem;
+}
+
+.collaboration-section-heading h2 {
+  margin: 0;
+  color: var(--portal-text);
+}
+
+.collaboration-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+body[data-page="student-class-groups"] .collaboration-group:hover {
+  transform: none;
+  border-color: var(--glass-border);
+  background: var(--glass-bg);
+  box-shadow: var(--glass-shadow);
+}
+
+.collaboration-group__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.collaboration-group__number {
+  color: var(--portal-accent);
+  font-size: 1.1rem;
+  font-weight: 750;
+}
+
+.collaboration-badge {
+  padding: 0.25rem 0.55rem;
+  border: 1px solid var(--portal-border);
+  border-radius: 999px;
+  color: var(--portal-muted);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.collaboration-group__code {
+  margin: 0;
+  color: var(--portal-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.collaboration-group h3,
+.collaboration-chat h3 {
+  margin: 0;
+  color: var(--portal-text);
+  font-size: 1rem;
+}
+
+.collaboration-group__assignment {
+  display: grid;
+  gap: 0.25rem;
+  margin-top: 0.5rem;
+  padding: 0.75rem;
+  border: 1px solid var(--portal-border);
+  border-radius: 0.65rem;
+  background: var(--portal-surface-raised);
+}
+
+.collaboration-group__assignment span,
+.collaboration-group__note {
+  color: var(--portal-muted);
+  font-size: 0.78rem;
+}
+
+.collaboration-group__assignment strong {
+  color: var(--portal-text);
+  font-size: 0.85rem;
+}
+
+.collaboration-group__members {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 0.5rem;
+}
+
+.collaboration-group__members h4 {
+  margin: 0;
+  color: var(--portal-text);
+  font-size: 0.78rem;
+}
+
+.collaboration-group__members ul {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.collaboration-group__members li {
+  padding: 0.4rem 0.55rem;
+  border: 1px solid var(--portal-border);
+  border-radius: 0.55rem;
+  color: var(--portal-text);
+  background: var(--glass-bg);
+  font-size: 0.78rem;
+}
+
+.collaboration-group__note {
+  margin: 0.35rem 0 0;
+  line-height: 1.5;
+}
+
+.collaboration-chat {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.collaboration-chat__icon {
+  display: inline-grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 0.85rem;
+  background: color-mix(in srgb, var(--portal-accent) 16%, transparent);
+  color: var(--portal-accent);
+}
+
+.collaboration-chat__icon--purple {
+  background: rgba(167, 139, 250, 0.16);
+  color: #a78bfa;
+}
+
+.collaboration-chat__icon--green {
+  background: color-mix(in srgb, var(--portal-success) 16%, transparent);
+  color: var(--portal-success);
+}
+
+.collaboration-chat__content {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.collaboration-chat__status {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0.3rem 0 0;
+  color: var(--portal-muted);
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.collaboration-chat__status i {
+  flex: 0 0 auto;
+}

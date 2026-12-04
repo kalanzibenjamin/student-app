@@ -188,12 +188,14 @@
   &:hover {
     transform: translateY(-5px);
     border-color: rgba(255, 255, 255, 0.35);
-    background: rgba(255, 255, 255, 0.12);
+    background: var(--bg-hover);
+    color: var(--text-interaction);
   }
   
   body.light-mode &:hover {
-    background: rgba(255, 255, 255, 0.6);
+    background: var(--glass-bg);
     border-color: rgba(255, 255, 255, 0.8);
+    box-shadow: var(--card-hover-shadow);
   }
   
   .card-icon {
@@ -306,6 +308,13 @@
   &:hover {
     transform: translateY(-3px);
     border-color: rgba(255, 255, 255, 0.3);
+    background: var(--bg-hover);
+    color: var(--text-interaction);
+  }
+
+  body.light-mode &:hover {
+    background: var(--glass-bg);
+    box-shadow: var(--card-hover-shadow);
   }
   
   .timeline-number {

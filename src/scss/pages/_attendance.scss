@@ -66,10 +66,25 @@
   transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
 }
 
-.attendance-unit:hover,
-.attendance-unit.is-selected {
+.attendance-unit:hover {
   transform: translateY(-2px);
   border-color: rgba(79, 158, 255, 0.42);
+  background: var(--bg-hover);
+}
+
+body.light-mode .attendance-unit:hover {
+  background: var(--glass-bg);
+  box-shadow: var(--card-hover-shadow);
+}
+
+.attendance-unit.is-selected {
+  border-color: rgba(79, 158, 255, 0.42);
+  background: var(--card-active-background);
+  color: var(--text-interaction);
+}
+
+body.light-mode .attendance-unit.is-selected {
+  box-shadow: var(--card-hover-shadow);
 }
 
 .attendance-unit__heading {
@@ -221,8 +236,8 @@
 }
 
 .attendance-session-toolbar button.is-active {
-  color: var(--portal-text);
-  background: var(--portal-surface-raised);
+  color: var(--text-interaction);
+  background: var(--bg-active);
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
 }
 

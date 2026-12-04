@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Class Groups | Student Portal</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="/src/scss/main.scss">
+</head>
+<body class="student-portal-page" data-page="student-class-groups">
+  <div class="student-layout">
+    <div data-student-navigation></div>
+    <div class="student-main">
+      <header class="student-topbar">
+        <h1>Class Groups</h1>
+        <a class="student-notification-link" href="/pages/notifications/" aria-label="Notifications">
+          <i class="fas fa-bell" aria-hidden="true"></i>
+          <span class="student-notification-count" data-count="0" hidden>0</span>
+        </a>
+      </header>
+      <main class="student-content student-page">
+        <section aria-label="Class groups by course unit">
+          <div class="student-grid student-grid--two">
+            <article class="student-card collaboration-group">
+              <div class="collaboration-group__top">
+                <span class="collaboration-group__number">Group No. 5</span>
+                <span class="collaboration-badge">Sample</span>
+              </div>
+              <p class="collaboration-group__code">DBS 2301</p>
+              <h3>Database Systems</h3>
+              <div class="collaboration-group__members">
+                <h4>Other members</h4>
+                <ul>
+                  <li>Amina Nansubuga</li>
+                  <li>Brian Kato</li>
+                  <li>Esther Namusoke</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="student-card collaboration-group">
+              <div class="collaboration-group__top">
+                <span class="collaboration-group__number">Group No. 5</span>
+                <span class="collaboration-badge">Sample</span>
+              </div>
+              <p class="collaboration-group__code">CSN 2101</p>
+              <h3>Computer Networks</h3>
+              <div class="collaboration-group__members">
+                <h4>Other members</h4>
+                <ul>
+                  <li>Amina Nansubuga</li>
+                  <li>Brian Kato</li>
+                  <li>Esther Namusoke</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle theme"><i class="fas fa-moon" aria-hidden="true"></i></button>
+  <script type="module" src="/src/js/app-main.js"></script>
+  <script type="module" src="/src/js/main.js"></script>
+</body>
+</html>

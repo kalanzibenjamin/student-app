@@ -177,17 +177,13 @@ body.light-mode {
     }
     
     &:hover {
-      color: var(--text-primary, $color-text-primary);
-      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-interaction);
+      background: var(--bg-hover);
     }
     
     &.active {
-      color: $color-accent-blue;
-      background: rgba($color-accent-blue, 0.12);
-      
-      body.light-mode & {
-        background: rgba($color-accent-blue, 0.08);
-      }
+      color: var(--text-interaction);
+      background: var(--bg-active);
     }
   }
   
@@ -210,7 +206,8 @@ body.light-mode {
     z-index: 1200;
     
     &:hover {
-      background: rgba(255, 255, 255, 0.12);
+      background: var(--bg-hover);
+      color: var(--text-interaction);
       transform: translateY(-1px);
     }
     
@@ -328,21 +325,26 @@ body.light-mode {
         color: rgba(255, 255, 255, 0.9);
         
         &:hover {
-          background: rgba(255, 255, 255, 0.1);
-          color: #ffffff;
+          background: var(--bg-hover);
+          color: var(--text-interaction);
         }
         
         &.active {
-          background: rgba($color-accent-blue, 0.2);
-          color: $color-accent-blue;
+          background: var(--bg-active);
+          color: var(--text-interaction);
         }
         
         body.light-mode & {
           color: rgba(0, 0, 0, 0.85);
           
           &:hover {
-            background: rgba(0, 0, 0, 0.05);
-            color: #000000;
+            background: var(--bg-hover);
+            color: var(--text-interaction);
+          }
+
+          &.active {
+            background: var(--bg-active);
+            color: var(--text-interaction);
           }
         }
       }
@@ -380,8 +382,8 @@ body.light-mode {
     cursor: pointer;
     
     &:hover {
-      color: var(--text-primary, $color-text-primary);
-      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-interaction);
+      background: var(--bg-hover);
       transform: translateY(-2px);
     }
     
@@ -390,7 +392,7 @@ body.light-mode {
     }
     
     body.light-mode &:hover {
-      background: rgba(0, 0, 0, 0.05);
+      background: var(--bg-hover);
     }
   }
   

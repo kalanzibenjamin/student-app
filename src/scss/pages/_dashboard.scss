@@ -46,6 +46,13 @@
 .dashboard-summary-card:hover {
   transform: translateY(-3px);
   border-color: rgba(79, 158, 255, 0.36);
+  background: var(--bg-hover);
+  color: var(--text-interaction);
+}
+
+body.light-mode .dashboard-summary-card:hover {
+  background: var(--glass-bg);
+  box-shadow: var(--card-hover-shadow);
 }
 
 .dashboard-summary-card__icon {
@@ -91,6 +98,14 @@
   display: grid;
   grid-template-columns: minmax(0, 1.55fr) minmax(260px, 0.45fr);
   gap: 1rem;
+}
+
+body[data-page="student-dashboard"] .dashboard-today:hover,
+body[data-page="student-dashboard"] .dashboard-activity:hover {
+  transform: none;
+  border-color: var(--glass-border);
+  background: var(--glass-bg);
+  box-shadow: var(--glass-shadow);
 }
 
 .dashboard-card-heading {

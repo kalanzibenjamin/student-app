@@ -69,11 +69,6 @@
   transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
-.materials-unit:hover {
-  border-color: rgba(79, 158, 255, 0.36);
-  transform: translateY(-2px);
-}
-
 .materials-unit[hidden] {
   display: none;
 }
@@ -139,8 +134,14 @@
 .materials-resource:hover {
   transform: translateY(-2px);
   border-color: rgba(79, 158, 255, 0.42);
-  background: var(--portal-surface-raised);
+  background: var(--bg-hover);
+  color: var(--text-interaction);
   box-shadow: 0 14px 28px rgba(20, 40, 75, 0.10);
+}
+
+body.light-mode .materials-resource:hover {
+  background: var(--glass-bg);
+  box-shadow: var(--card-hover-shadow);
 }
 
 .materials-resource:focus-visible {
@@ -150,7 +151,12 @@
 
 .materials-resource:active {
   transform: scale(0.995);
-  background: var(--portal-surface-raised);
+  background: var(--card-active-background);
+  color: var(--text-interaction);
+}
+
+body.light-mode .materials-resource:active {
+  box-shadow: var(--card-hover-shadow);
 }
 
 .materials-resource[hidden] {
@@ -202,8 +208,15 @@
   text-align: center;
 }
 
+.assignment-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(18rem, 28rem);
+  gap: 0.75rem;
+}
+
 .assignment-toolbar {
   display: flex;
+  min-width: 0;
   gap: 0.45rem;
   overflow-x: auto;
   padding: 0.35rem;
@@ -228,8 +241,24 @@
 }
 
 .assignment-toolbar button.is-active {
-  color: var(--portal-text);
-  background: var(--portal-surface-raised);
+  color: var(--text-interaction);
+  background: var(--bg-active);
+}
+
+.assignment-course-filter {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.assignment-course-filter .dropdown {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.assignment-course-filter .dropdown-trigger {
+  min-width: 0;
 }
 
 .assignment-list {
@@ -240,13 +269,20 @@
 .assignment-card {
   @extend .glass;
   display: grid;
-  grid-template-columns: 8rem minmax(0, 1fr) 10rem auto;
+  grid-template-columns: 8rem minmax(0, 1fr) 10rem;
   align-items: stretch;
   gap: 0.75rem;
   min-height: 7.25rem;
   padding: 0.75rem;
   border-radius: 1rem;
   background: var(--glass-bg);
+  color: var(--portal-text);
+  text-decoration: none;
+}
+
+.assignment-card:focus-visible {
+  outline: 2px solid var(--portal-accent);
+  outline-offset: 3px;
 }
 
 .assignment-card[hidden] {
@@ -271,17 +307,17 @@
   font-size: 0.95rem;
 }
 
-.assignment-card__status--pending i {
+.assignment-card__status--ongoing i {
   color: var(--portal-accent);
 }
 
-.assignment-card__status--submitted i,
-.assignment-card__status--submitted span {
+.assignment-card__status--marked i,
+.assignment-card__status--marked span {
   color: var(--portal-success);
 }
 
-.assignment-card__status--overdue i,
-.assignment-card__status--overdue span {
+.assignment-card__status--expired i,
+.assignment-card__status--expired span {
   color: #d84f61;
 }
 
@@ -302,38 +338,50 @@
   font-size: 0.92rem;
 }
 
-.assignment-card__main p,
-.assignment-card__due span {
+.assignment-card__main p {
   margin: 0;
   color: var(--portal-muted);
   font-size: 0.68rem;
 }
 
-.assignment-card__due {
+.assignment-card__meta {
   align-self: center;
 }
 
-.assignment-card__due strong,
-.assignment-card__due span {
+.assignment-card__meta strong,
+.assignment-card__meta span,
+.assignment-card__meta small {
   display: block;
 }
 
-.assignment-card__due strong {
+.assignment-card__meta span {
+  color: var(--portal-muted);
+  font-size: 0.68rem;
+}
+
+.assignment-card__meta strong {
   margin-top: 0.15rem;
   font-size: 0.72rem;
 }
 
-.assignment-card__action {
-  align-self: center;
-  min-height: 2.35rem;
-  padding: 0 0.8rem;
-  border: 1px solid var(--portal-border);
-  border-radius: 0.65rem;
-  color: var(--portal-text);
-  background: var(--glass-bg);
-  font-size: 0.72rem;
-  font-weight: 700;
-  cursor: pointer;
+.assignment-card__meta--score strong {
+  display: inline;
+  font-size: 0.82rem;
+}
+
+.assignment-card__meta--score small {
+  margin-top: 0.15rem;
+  color: var(--portal-success);
+  font-size: 0.7rem;
+  font-weight: 750;
+}
+
+.assignment-empty {
+  padding: 1rem;
+  border: 1px dashed var(--portal-border);
+  border-radius: 0.75rem;
+  color: var(--portal-muted);
+  text-align: center;
 }
 
 @media (max-width: 640px) {
@@ -342,16 +390,15 @@
     grid-template-columns: 1fr;
   }
 
+  .assignment-controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .assignment-card {
     grid-template-columns: 5.25rem minmax(0, 1fr);
   }
 
-  .assignment-card__due,
-  .assignment-card__action {
+  .assignment-card__meta {
     grid-column: 2;
-  }
-
-  .assignment-card__action {
-    justify-self: start;
   }
 }

@@ -25,15 +25,15 @@
   
   &:hover {
     transform: translateY(-5px);
-    background: rgba(255, 255, 255, 0.14);
+    background: var(--bg-hover);
     border-color: rgba(255, 255, 255, 0.35);
     box-shadow: 0 40px 80px rgba(0, 0, 0, 0.3);
   }
   
   body.light-mode &:hover {
-    background: rgba(255, 255, 255, 0.6);
+    background: var(--glass-bg);
     border-color: rgba(255, 255, 255, 0.8);
-    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.15);
+    box-shadow: var(--card-hover-shadow);
   }
 }
 
@@ -54,15 +54,15 @@
   
   &:hover {
     transform: translateY(-5px);
-    background: rgba(255, 255, 255, 0.14);
+    background: var(--bg-hover);
     border-color: rgba(255, 255, 255, 0.35);
     box-shadow: 0 40px 80px rgba(0, 0, 0, 0.3);
   }
   
   body.light-mode &:hover {
-    background: rgba(255, 255, 255, 0.6);
+    background: var(--glass-bg);
     border-color: rgba(255, 255, 255, 0.8);
-    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.15);
+    box-shadow: var(--card-hover-shadow);
   }
   
   // Responsive padding
@@ -165,9 +165,10 @@
   cursor: pointer;
   
   &:hover {
-    background: rgba(255, 255, 255, 0.16);
+    background: var(--bg-hover);
     transform: translateY(-2px);
     border-color: rgba(255, 255, 255, 0.35);
+    color: var(--text-interaction);
   }
   
   &:active {

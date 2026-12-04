@@ -6,6 +6,18 @@ if (materialsPage) {
   const units = [...materialsPage.querySelectorAll('.materials-unit')];
   const resources = [...materialsPage.querySelectorAll('.materials-resource')];
   const empty = materialsPage.querySelector('[data-material-empty]');
+  const requestedResourceId = new URLSearchParams(window.location.search).get('resource');
+  const requestedResource = resources.find(
+    (resource) =>
+      resource.dataset.resourceId === requestedResourceId &&
+      resource.dataset.resourceType === 'assignment',
+  );
+  let selectedResourceId = requestedResource?.dataset.resourceId || null;
+
+  if (requestedResource && filter) {
+    filter.value = 'assignment';
+    filter.dispatchEvent(new Event('change', { bubbles: true }));
+  }
 
   function applyFilters() {
     const query = search?.value.trim().toLowerCase() || '';
@@ -14,9 +26,11 @@ if (materialsPage) {
 
     resources.forEach((resource) => {
       const matchesType = type === 'all' || resource.dataset.resourceType === type;
+      const matchesSelectedResource =
+        !selectedResourceId || resource.dataset.resourceId === selectedResourceId;
       const searchableText = `${resource.dataset.resourceName} ${resource.closest('.materials-unit').dataset.unit} ${resource.textContent}`.toLowerCase();
       const matchesQuery = !query || searchableText.includes(query);
-      resource.hidden = !(matchesType && matchesQuery);
+      resource.hidden = !(matchesType && matchesQuery && matchesSelectedResource);
       if (!resource.hidden) visibleResources += 1;
     });
 
@@ -27,6 +41,12 @@ if (materialsPage) {
     if (empty) empty.hidden = visibleResources !== 0;
   }
 
-  search?.addEventListener('input', applyFilters);
-  filter?.addEventListener('change', applyFilters);
+  const clearDeepLinkSelection = () => {
+    selectedResourceId = null;
+    applyFilters();
+  };
+
+  search?.addEventListener('input', clearDeepLinkSelection);
+  filter?.addEventListener('change', clearDeepLinkSelection);
+  applyFilters();
 }

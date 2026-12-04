@@ -113,6 +113,10 @@ $transition-slow: 0.5s ease;
   --glass-bg: #{$glass-bg};
   --glass-border: #{$glass-border};
   --glass-shadow: #{$glass-shadow};
+  --bg-hover: rgba(255, 255, 255, 0.06);
+  --bg-active: rgba(59, 130, 246, 0.15);
+  --card-active-background: var(--bg-active);
+  --text-interaction: #ffffff;
   
   // ✅ NEW: Menu-specific variables (more opaque)
   --menu-bg: #{$menu-bg};
@@ -129,6 +133,11 @@ html.light-mode {
   --glass-bg: #{$light-glass-bg};
   --glass-border: #{$light-glass-border};
   --glass-shadow: #{$light-glass-shadow};
+  --bg-hover: rgba(0, 0, 0, 0.04);
+  --bg-active: rgba(59, 130, 246, 0.1);
+  --card-active-background: linear-gradient(rgba(59, 130, 246, 0.1), rgba(59, 130, 246, 0.1)), var(--glass-bg);
+  --card-hover-shadow: 0 18px 36px rgba(29, 48, 76, 0.14);
+  --text-interaction: #172033;
   
   // ✅ NEW: Light mode menu variables
   --menu-bg: #{$light-menu-bg};
@@ -144,6 +153,11 @@ body.light-mode {
   --glass-bg: #{$light-glass-bg};
   --glass-border: #{$light-glass-border};
   --glass-shadow: #{$light-glass-shadow};
+  --bg-hover: rgba(0, 0, 0, 0.04);
+  --bg-active: rgba(59, 130, 246, 0.1);
+  --card-active-background: linear-gradient(rgba(59, 130, 246, 0.1), rgba(59, 130, 246, 0.1)), var(--glass-bg);
+  --card-hover-shadow: 0 18px 36px rgba(29, 48, 76, 0.14);
+  --text-interaction: #172033;
   
   // ✅ NEW: Light mode menu variables
   --menu-bg: #{$light-menu-bg};

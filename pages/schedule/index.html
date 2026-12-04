@@ -21,19 +21,19 @@
       <main class="student-content student-page">
         <section class="schedule-toolbar" aria-label="Schedule controls">
           <div class="schedule-toolbar__nav">
-            <button class="schedule-icon-button" type="button" data-week-action="previous" aria-label="Previous week">
+            <button class="schedule-icon-button" type="button" data-range-action="previous" aria-label="Previous day">
               <i class="fas fa-chevron-left" aria-hidden="true"></i>
             </button>
-            <button class="schedule-today-button" type="button" data-week-action="today">Today</button>
-            <button class="schedule-icon-button" type="button" data-week-action="next" aria-label="Next week">
+            <button class="schedule-today-button" type="button" data-range-action="today">Today</button>
+            <button class="schedule-icon-button" type="button" data-range-action="next" aria-label="Next day">
               <i class="fas fa-chevron-right" aria-hidden="true"></i>
             </button>
           </div>
-          <p class="schedule-week-label" data-week-label></p>
+          <p class="schedule-week-label" data-range-label aria-live="polite"></p>
           <time class="schedule-time-now" data-current-time aria-live="polite"></time>
         </section>
 
-        <nav class="schedule-days" aria-label="Days of the week">
+        <nav class="schedule-days" aria-label="Days in the displayed schedule">
           <button type="button" data-day="0"><span>Mon</span><strong>24</strong></button>
           <button type="button" data-day="1"><span>Tue</span><strong>25</strong></button>
           <button type="button" data-day="2"><span>Wed</span><strong>26</strong></button>
@@ -41,7 +41,7 @@
           <button type="button" data-day="4"><span>Fri</span><strong>28</strong></button>
         </nav>
 
-        <section class="schedule-card" aria-label="Weekly class timetable">
+        <section class="schedule-card" aria-label="Five-day class timetable">
           <div class="schedule-grid">
             <div class="schedule-time-column" aria-hidden="true">
               <div class="schedule-time-column__heading"></div>

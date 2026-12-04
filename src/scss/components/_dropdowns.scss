@@ -25,11 +25,12 @@ select,
   line-height: 1.4;
   cursor: pointer;
   outline: none;
-  transition: $transition-base;
+  transition: border-color $transition-fast, box-shadow $transition-fast;
 
   &:hover {
     border-color: rgba($color-accent-blue, 0.45);
-    background-color: rgba(255, 255, 255, 0.1);
+    background-color: var(--bg-hover);
+    color: var(--text-interaction);
   }
 
   &:focus-visible {
@@ -83,8 +84,8 @@ select.form-control,
   padding: 0.625rem 2.75rem 0.625rem 1rem;
   border: 1px solid var(--glass-border, $glass-border);
   border-radius: $border-radius-md;
-  background: var(--menu-bg, var(--glass-bg, $glass-bg));
-  box-shadow: var(--glass-shadow, $glass-shadow);
+  background: var(--glass-bg, $glass-bg);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
   backdrop-filter: blur($glass-blur) saturate($glass-saturate);
   -webkit-backdrop-filter: blur($glass-blur) saturate($glass-saturate);
   color: var(--text-primary, $color-text-primary);
@@ -94,7 +95,7 @@ select.form-control,
   text-align: left;
   cursor: pointer;
   position: relative;
-  transition: $transition-base;
+  transition: border-color $transition-fast, box-shadow $transition-fast;
 
   &::after {
     content: '';
@@ -114,11 +115,19 @@ select.form-control,
     border-color: rgba($color-accent-blue, 0.55);
     outline: none;
   }
+
+  &:hover {
+    background: var(--bg-hover);
+  }
+
+  &:focus-visible {
+    box-shadow: 0 0 0 3px rgba($color-accent-blue, 0.15);
+  }
 }
 
 .dropdown.is-open .dropdown-trigger {
   border-color: $color-accent-blue;
-  box-shadow: 0 0 0 4px rgba($color-accent-blue, 0.15), var(--glass-shadow, $glass-shadow);
+  box-shadow: 0 0 0 3px rgba($color-accent-blue, 0.15);
 
   &::after {
     transform: translateY(-35%) rotate(225deg);
@@ -153,10 +162,14 @@ select.form-control,
   cursor: pointer;
   transition: $transition-fast;
 
-  &:hover,
+  &:hover {
+    background: var(--bg-hover);
+    color: var(--text-interaction);
+  }
+
   &[aria-selected='true'] {
-    background: rgba($color-accent-blue, 0.16);
-    color: var(--text-primary, $color-text-primary);
+    background: var(--bg-active);
+    color: var(--text-interaction);
   }
 }
 
@@ -182,7 +195,7 @@ html.light-mode {
     border-color: rgba(255, 255, 255, 0.8);
 
     &:hover {
-      background-color: rgba(255, 255, 255, 0.8);
+      background-color: var(--bg-hover);
     }
 
     option {
@@ -191,14 +204,12 @@ html.light-mode {
     }
   }
 
-  .dropdown-trigger,
   .dropdown-menu {
     background: var(--menu-bg, rgba(255, 255, 255, 0.96));
     border-color: rgba(29, 48, 76, 0.14);
   }
 
-  .dropdown-option:hover,
   .dropdown-option[aria-selected='true'] {
-    background: rgba($color-accent-blue, 0.12);
+    background: var(--bg-active);
   }
 }
