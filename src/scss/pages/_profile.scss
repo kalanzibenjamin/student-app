@@ -199,7 +199,7 @@ body.light-mode .profile-settings-actions a:hover {
   font-size: 0.68rem;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 900px) {
   .profile-identity {
     grid-template-columns: auto minmax(0, 1fr);
   }

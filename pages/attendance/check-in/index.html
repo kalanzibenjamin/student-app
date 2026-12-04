@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Active Check-in | Student Portal</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="/src/scss/main.scss">
+</head>
+<body class="student-portal-page" data-page="student-attendance-checkin">
+  <div class="student-layout">
+    <div data-student-navigation></div>
+    <div class="student-main">
+      <header class="student-topbar">
+        <h1>Active check-in</h1>
+        <a class="student-notification-link" href="/pages/notifications/" aria-label="Notifications">
+          <i class="fas fa-bell" aria-hidden="true"></i>
+          <span class="student-notification-count" data-count="0" hidden>0</span>
+        </a>
+      </header>
+      <main class="student-content student-page">
+        <section class="attendance-checkin" aria-labelledby="checkin-title">
+          <div class="attendance-checkin__state" data-checkin-state aria-hidden="true">
+            <i class="fas fa-location-dot"></i>
+          </div>
+          <p class="student-kicker">Attendance · Demo session</p>
+          <h2 id="checkin-title" data-checkin-title></h2>
+          <p class="attendance-checkin__description" data-checkin-description aria-live="polite"></p>
+          <dl class="attendance-checkin__details">
+            <div><dt>Course</dt><dd data-checkin-course></dd></div>
+            <div><dt>Venue</dt><dd data-checkin-venue></dd></div>
+          </dl>
+          <p class="attendance-checkin__notice">
+            This is a location-flow preview only. It does not create an official attendance record.
+          </p>
+          <a class="student-action-link" href="/pages/attendance/">Back to attendance</a>
+        </section>
+      </main>
+    </div>
+  </div>
+  <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle theme">
+    <i class="fas fa-moon" aria-hidden="true"></i>
+  </button>
+  <script type="module" src="/src/js/app-main.js"></script>
+  <script type="module" src="/src/js/main.js"></script>
+</body>
+</html>

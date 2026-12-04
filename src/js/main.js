@@ -32,6 +32,7 @@ import './pages/student-help.js';
 import './pages/student-signup.js';
 import './pages/student-schedule.js';
 import './pages/student-attendance.js';
+import './pages/student-attendance-session.js';
 import './pages/student-attendance-detail.js';
 import './pages/student-materials.js';
 import './pages/student-assignments.js';
