@@ -9,8 +9,23 @@ if (schedulePage) {
   const weekdayColumns = new Map(scheduleColumns.map((column, index) => [index + 1, column]));
   const weekdayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   const weekendColumns = [createEmptyColumn(), createEmptyColumn()];
-  let rangeStart = new Date(2026, 10, 23);
-  let activeDay = 0;
+  const nowIndicator = document.createElement('div');
+  const nowLabel = document.createElement('span');
+  const toWeekdayIndex = (date) => Math.min((date.getDay() + 6) % 7, 4);
+  const startOfWeek = (date) => {
+    const monday = new Date(date);
+    monday.setDate(monday.getDate() - ((monday.getDay() + 6) % 7));
+    monday.setHours(0, 0, 0, 0);
+    return monday;
+  };
+  const dateKey = (date) =>
+    `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+  let rangeStart = startOfWeek(new Date());
+  let activeDay = toWeekdayIndex(new Date());
+
+  nowIndicator.className = 'schedule-now-indicator';
+  nowIndicator.setAttribute('aria-hidden', 'true');
+  nowIndicator.append(nowLabel);
 
   function createEmptyColumn() {
     const column = document.createElement('div');
@@ -36,6 +51,17 @@ if (schedulePage) {
       minute: '2-digit',
       second: '2-digit',
     });
+
+    const minutesSinceMidnight = now.getHours() * 60 + now.getMinutes();
+    const minutesSinceStart = minutesSinceMidnight - 8 * 60;
+    const todayColumn = scheduleColumns.find((column) => column.dataset.date === dateKey(now));
+    nowIndicator.remove();
+
+    if (!todayColumn || minutesSinceStart < 0 || minutesSinceStart > 14 * 60) return;
+
+    nowIndicator.style.setProperty('--now-offset', `${(minutesSinceStart / 60) * 64}px`);
+    nowLabel.textContent = `Now · ${now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}`;
+    todayColumn.querySelector('.schedule-slots')?.append(nowIndicator);
   }
 
   function formatRange(startDate) {
@@ -61,11 +87,14 @@ if (schedulePage) {
       date.setDate(date.getDate() + index);
       const dayIndex = date.getDay();
       const dayName = weekdayNames[dayIndex];
+      const key = dateKey(date);
       button.querySelector('strong').textContent = String(date.getDate()).padStart(2, '0');
       button.querySelector('span').textContent = dayName.slice(0, 3);
+      button.dataset.date = key;
 
       const column = weekdayColumns.get(dayIndex) || weekendColumns[weekendColumnIndex++];
       column.dataset.scheduleDay = String(index);
+      column.dataset.date = key;
       column.querySelector('header span').textContent = dayName;
       column.querySelector('header strong').textContent = String(date.getDate()).padStart(2, '0');
       visibleColumns.push(column);
@@ -98,11 +127,13 @@ if (schedulePage) {
       if (action === 'previous') rangeStart.setDate(rangeStart.getDate() - 1);
       if (action === 'next') rangeStart.setDate(rangeStart.getDate() + 1);
       if (action === 'today') {
-        rangeStart = new Date();
-        rangeStart.setHours(0, 0, 0, 0);
+        const now = new Date();
+        rangeStart = startOfWeek(now);
+        activeDay = toWeekdayIndex(now);
       }
       updateRange();
       setActiveDay(activeDay);
+      updateCurrentTime();
     });
   });
 

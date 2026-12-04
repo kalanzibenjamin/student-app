@@ -126,6 +126,119 @@ body[data-page="student-dashboard"] .dashboard-activity:hover {
   font-weight: 700;
 }
 
+.dashboard-class-list {
+  display: grid;
+  gap: 0.65rem;
+  margin-top: 1rem;
+}
+
+.dashboard-class {
+  @extend .glass;
+  display: grid;
+  grid-template-columns: 4.25rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.85rem;
+  min-width: 0;
+  min-height: 5rem;
+  padding: 0.75rem;
+  border: 1px solid var(--portal-border);
+  border-radius: 0.8rem;
+  background: var(--glass-bg);
+}
+
+.dashboard-class__time {
+  display: grid;
+  justify-items: center;
+  gap: 0.1rem;
+  color: var(--portal-text);
+  font-size: 0.85rem;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+.dashboard-class__time span {
+  color: var(--portal-muted);
+  font-size: 0.62rem;
+  font-weight: 700;
+}
+
+.dashboard-class__details {
+  min-width: 0;
+}
+
+.dashboard-class__details h3 {
+  margin: 0;
+  color: var(--portal-text);
+  font-size: 0.85rem;
+}
+
+.dashboard-class__details p {
+  margin: 0.25rem 0 0;
+  color: var(--portal-muted);
+  font-size: 0.7rem;
+}
+
+.dashboard-class__duration {
+  color: var(--portal-muted);
+  font-size: 0.68rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.dashboard-class__checkin {
+  display: inline-flex;
+  min-height: 1.8rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  grid-column: 2 / -1;
+  justify-self: start;
+  padding: 0.25rem 0.55rem;
+  border: 1px solid color-mix(in srgb, var(--portal-accent) 30%, var(--portal-border));
+  border-radius: 0.55rem;
+  color: var(--portal-accent);
+  background: color-mix(in srgb, var(--portal-accent) 10%, var(--glass-bg));
+  font: inherit;
+  font-size: 0.68rem;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.dashboard-class__checkin:hover,
+.dashboard-class__checkin:focus-visible {
+  background: color-mix(in srgb, var(--portal-accent) 18%, var(--glass-bg));
+}
+
+.dashboard-class__checkin:focus-visible {
+  outline: 2px solid var(--portal-accent);
+  outline-offset: 2px;
+}
+
+.dashboard-class__checkin:disabled {
+  cursor: default;
+  opacity: 0.7;
+}
+
+.dashboard-class__checkin[hidden] {
+  display: none;
+}
+
+.dashboard-class__feedback {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--portal-muted);
+  font-size: 0.72rem;
+  line-height: 1.45;
+}
+
+.dashboard-class__feedback.is-error {
+  color: #d84f61;
+}
+
+.dashboard-class__feedback[hidden] {
+  display: none;
+}
+
 .dashboard-empty {
   min-height: 13rem;
   display: flex;
@@ -183,5 +296,14 @@ body[data-page="student-dashboard"] .dashboard-activity:hover {
 
   .dashboard-summary-card {
     min-height: 4.75rem;
+  }
+
+  .dashboard-class {
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+  }
+
+  .dashboard-class__duration {
+    grid-column: 2;
+    margin-top: -0.5rem;
   }
 }

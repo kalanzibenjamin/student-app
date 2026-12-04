@@ -370,6 +370,18 @@ body.light-mode .materials-resource:active {
   font-size: 0.72rem;
 }
 
+.assignment-card__countdown {
+  display: inline-block;
+  margin-top: 0.35rem;
+  padding: 0.25rem 0.45rem;
+  border-radius: 999px;
+  color: var(--portal-accent);
+  background: color-mix(in srgb, var(--portal-accent) 12%, transparent);
+  font-size: 0.66rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
 .assignment-card__meta--score strong {
   display: inline;
   font-size: 0.82rem;

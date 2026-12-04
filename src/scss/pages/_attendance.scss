@@ -341,52 +341,6 @@ body.light-mode .attendance-unit.is-selected {
   text-align: center;
 }
 
-.attendance-prompt {
-  width: min(100% - 2rem, 32rem);
-  max-width: none;
-  max-height: calc(100% - 2rem);
-  padding: 0;
-  overflow: visible;
-  border: 0;
-  border-radius: 1.25rem;
-  color: var(--portal-text);
-  background: transparent;
-}
-
-.attendance-prompt::backdrop {
-  background: rgba(3, 6, 21, 0.62);
-  backdrop-filter: blur(7px);
-  -webkit-backdrop-filter: blur(7px);
-}
-
-.attendance-prompt__card {
-  @extend .glass;
-  position: relative;
-  padding: clamp(1.35rem, 5vw, 2rem);
-  border: 1px solid var(--glass-border);
-  border-radius: inherit;
-  background: color-mix(in srgb, var(--portal-surface) 86%, transparent);
-  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
-  backdrop-filter: blur(28px) saturate(170%);
-  -webkit-backdrop-filter: blur(28px) saturate(170%);
-}
-
-.attendance-prompt__close {
-  position: absolute;
-  top: 0.85rem;
-  right: 0.85rem;
-  display: grid;
-  width: 2.4rem;
-  height: 2.4rem;
-  place-items: center;
-  border: 1px solid var(--portal-border);
-  border-radius: 50%;
-  color: var(--portal-muted);
-  background: var(--glass-bg);
-  cursor: pointer;
-}
-
-.attendance-prompt__icon,
 .attendance-checkin__state {
   display: grid;
   width: 3.25rem;
@@ -398,91 +352,11 @@ body.light-mode .attendance-unit.is-selected {
   font-size: 1.25rem;
 }
 
-.attendance-prompt__eyebrow {
-  margin: 1rem 0 0.35rem;
-  color: var(--portal-accent);
-  font-size: 0.7rem;
-  font-weight: 800;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-}
-
-.attendance-prompt h2,
 .attendance-checkin h2 {
   margin: 0;
   color: var(--portal-text);
   font-size: clamp(1.35rem, 5vw, 1.75rem);
   letter-spacing: -0.025em;
-}
-
-.attendance-prompt__course {
-  margin: 0.75rem 0 0.25rem;
-  color: var(--portal-text);
-  font-weight: 700;
-}
-
-.attendance-prompt__venue,
-.attendance-prompt__note {
-  margin: 0;
-  color: var(--portal-muted);
-  font-size: 0.82rem;
-  line-height: 1.55;
-}
-
-.attendance-prompt__note {
-  margin-top: 1rem;
-  padding: 0.75rem;
-  border: 1px solid var(--portal-border);
-  border-radius: 0.75rem;
-  background: var(--glass-bg);
-}
-
-.attendance-prompt__status {
-  min-height: 1.25rem;
-  margin: 0.75rem 0 0;
-  color: var(--portal-muted);
-  font-size: 0.78rem;
-  line-height: 1.5;
-}
-
-.attendance-prompt__status.is-error {
-  color: #d84f61;
-}
-
-.attendance-prompt__actions {
-  display: flex;
-  justify-content: flex-end;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  margin-top: 0.75rem;
-}
-
-.attendance-prompt__actions button {
-  min-height: 2.75rem;
-  padding: 0.65rem 1rem;
-  border: 1px solid var(--portal-border);
-  border-radius: 0.7rem;
-  color: var(--portal-text);
-  background: var(--glass-bg);
-  font: inherit;
-  font-size: 0.82rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.attendance-prompt__confirm {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  border-color: transparent !important;
-  color: #fff !important;
-  background: var(--portal-accent) !important;
-}
-
-.attendance-prompt__actions button:disabled {
-  cursor: wait;
-  opacity: 0.68;
 }
 
 .attendance-checkin {

@@ -47,16 +47,21 @@
               <div class="schedule-time-column__heading"></div>
               <span>08:00</span><span>09:00</span><span>10:00</span><span>11:00</span>
               <span>12:00</span><span>13:00</span><span>14:00</span><span>15:00</span>
-              <span>16:00</span>
+              <span>16:00</span><span>17:00</span><span>18:00</span><span>19:00</span>
+              <span>20:00</span><span>21:00</span><span class="schedule-time-column__end">22:00</span>
             </div>
 
             <div class="schedule-column" data-schedule-day="0">
               <header><span>Monday</span><strong>24</strong></header>
               <div class="schedule-slots">
-                <article class="schedule-class" style="--start: 2; --span: 2;">
+                <article class="schedule-class" id="active-lecture" data-schedule-event="dbs-2301-monday" style="--start: 2; --span: 2;">
                   <span class="schedule-class__time">09:00 - 11:00</span>
                   <strong>Database Systems</strong>
                   <small><i class="fas fa-location-dot" aria-hidden="true"></i> ICT 2</small>
+                  <button class="schedule-checkin-button" type="button" data-schedule-checkin hidden>
+                    <i class="fas fa-location-crosshairs" aria-hidden="true"></i>
+                    <span>I’m present</span>
+                  </button>
                 </article>
                 <article class="schedule-class schedule-class--blue" style="--start: 5; --span: 2;">
                   <span class="schedule-class__time">12:00 - 14:00</span>
@@ -121,6 +126,7 @@
             </div>
           </div>
         </section>
+        <p class="schedule-checkin-feedback" data-schedule-checkin-status role="status" aria-live="polite" hidden></p>
       </main>
     </div>
   </div>

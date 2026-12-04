@@ -3,9 +3,10 @@ const ATTENDANCE_DEMO_ENABLED = true;
 const CHECK_IN_PATH = '/pages/attendance/check-in/';
 const demoSession = ATTENDANCE_DEMO_ENABLED
   ? {
-      id: 'csn-2101-demo-session',
-      courseCode: 'CSN 2101',
-      courseName: 'Computer Networks',
+      id: 'dbs-2301-demo-session',
+      eventKey: 'dbs-2301-monday',
+      courseCode: 'DBS 2301',
+      courseName: 'Database Systems',
       venue: 'ICT Building - Room 2',
       latitude: 0.3476,
       longitude: 32.6293,
@@ -16,10 +17,7 @@ const demoSession = ATTENDANCE_DEMO_ENABLED
 const page = document.querySelector('.student-layout');
 const isCheckInPage = document.body.dataset.page === 'student-attendance-checkin';
 const sessionStorageKeys = demoSession
-  ? {
-      dismissed: `clareon-attendance-dismissed-${demoSession.id}`,
-      confirmed: `clareon-attendance-confirmed-${demoSession.id}`,
-    }
+  ? { confirmed: `clareon-attendance-confirmed-${demoSession.id}` }
   : null;
 
 function readSessionValue(key) {
@@ -55,144 +53,105 @@ function distanceBetweenMeters(latitudeA, longitudeA, latitudeB, longitudeB) {
   return earthRadiusMeters * 2 * Math.atan2(Math.sqrt(haversine), Math.sqrt(1 - haversine));
 }
 
-function createAttendancePrompt() {
-  const dialog = document.createElement('dialog');
-  dialog.className = 'attendance-prompt';
-  dialog.setAttribute('aria-labelledby', 'attendance-prompt-title');
-  dialog.setAttribute('aria-describedby', 'attendance-prompt-description');
-  dialog.innerHTML = `
-    <div class="attendance-prompt__card">
-      <button class="attendance-prompt__close" type="button" aria-label="Dismiss attendance prompt">
-        <i class="fas fa-xmark" aria-hidden="true"></i>
-      </button>
-      <span class="attendance-prompt__icon" aria-hidden="true">
-        <i class="fas fa-location-dot"></i>
-      </span>
-      <p class="attendance-prompt__eyebrow">Active lecture · Demo</p>
-      <h2 id="attendance-prompt-title">Are you present?</h2>
-      <p id="attendance-prompt-description" class="attendance-prompt__course"></p>
-      <p class="attendance-prompt__venue"></p>
-      <p class="attendance-prompt__note">
-        Choosing “I’m present” checks this device’s location against the lecture area.
-        Your location is not sent to a server or saved.
-      </p>
-      <p class="attendance-prompt__status" role="status" aria-live="polite"></p>
-      <div class="attendance-prompt__actions">
-        <button class="attendance-prompt__dismiss" type="button">Not now</button>
-        <button class="attendance-prompt__confirm" type="button">
-          <i class="fas fa-location-crosshairs" aria-hidden="true"></i>
-          <span>I’m present</span>
-        </button>
-      </div>
-    </div>
-  </dialog>
-  `;
-
-  dialog.querySelector('.attendance-prompt__course').textContent =
-    `${demoSession.courseCode} · ${demoSession.courseName}`;
-  dialog.querySelector('.attendance-prompt__venue').textContent =
-    `${demoSession.venue} · within ${demoSession.radiusMeters} m`;
-  document.body.append(dialog);
-  return dialog;
+function setScheduleFeedback(status, message, isError = false) {
+  status.hidden = false;
+  status.textContent = message;
+  status.classList.toggle('is-error', isError);
 }
 
-function openAttendancePrompt() {
-  if (!page || !demoSession || isCheckInPage || !window.HTMLDialogElement) return;
-  if (readSessionValue(sessionStorageKeys.dismissed) || readSessionValue(sessionStorageKeys.confirmed)) return;
+function checkScheduleLocation(button, status) {
+  if (!navigator.geolocation) {
+    setScheduleFeedback(status, 'Location services are unavailable in this browser.', true);
+    return;
+  }
 
-  const dialog = createAttendancePrompt();
-  const closeButton = dialog.querySelector('.attendance-prompt__close');
-  const dismissButton = dialog.querySelector('.attendance-prompt__dismiss');
-  const confirmButton = dialog.querySelector('.attendance-prompt__confirm');
-  const status = dialog.querySelector('.attendance-prompt__status');
-  let requestNumber = 0;
+  button.disabled = true;
+  button.querySelector('span').textContent = 'Checking location…';
+  setScheduleFeedback(status, 'Allow location access to check whether you are near the lecture venue.');
 
-  const closePrompt = () => {
-    requestNumber += 1;
-    writeSessionValue(sessionStorageKeys.dismissed, 'true');
-    if (dialog.open) dialog.close();
-  };
+  navigator.geolocation.getCurrentPosition(
+    (position) => {
+      const distance = distanceBetweenMeters(
+        position.coords.latitude,
+        position.coords.longitude,
+        demoSession.latitude,
+        demoSession.longitude,
+      );
+      const accuracy = Number.isFinite(position.coords.accuracy)
+        ? position.coords.accuracy
+        : 0;
 
-  const setError = (message) => {
-    confirmButton.disabled = false;
-    confirmButton.querySelector('span').textContent = 'Try again';
-    status.textContent = message;
-    status.classList.add('is-error');
-  };
-
-  const checkLocation = () => {
-    if (!navigator.geolocation) {
-      setError('Location services are unavailable in this browser.');
-      return;
-    }
-
-    const activeRequest = ++requestNumber;
-    confirmButton.disabled = true;
-    confirmButton.querySelector('span').textContent = 'Checking location…';
-    status.classList.remove('is-error');
-    status.textContent = 'Allow location access to check whether you are near the lecture venue.';
-
-    navigator.geolocation.getCurrentPosition(
-      (position) => {
-        if (activeRequest !== requestNumber || !dialog.open) return;
-
-        const distance = distanceBetweenMeters(
-          position.coords.latitude,
-          position.coords.longitude,
-          demoSession.latitude,
-          demoSession.longitude,
+      if (distance > demoSession.radiusMeters) {
+        setScheduleFeedback(
+          status,
+          `You appear to be about ${Math.round(distance)} m from the venue. Move closer and try again.`,
+          true,
         );
-        const accuracy = Number.isFinite(position.coords.accuracy)
-          ? position.coords.accuracy
-          : 0;
+        button.disabled = false;
+        button.querySelector('span').textContent = 'Try again';
+        return;
+      }
 
-        if (distance > demoSession.radiusMeters) {
-          setError(
-            `You appear to be about ${Math.round(distance)} m from the venue. Move closer and try again.`,
-          );
-          return;
-        }
+      if (distance + accuracy > demoSession.radiusMeters) {
+        setScheduleFeedback(
+          status,
+          'Your location is too imprecise near the edge of the check-in area. Try again with a clearer GPS signal.',
+          true,
+        );
+        button.disabled = false;
+        button.querySelector('span').textContent = 'Try again';
+        return;
+      }
 
-        if (distance + accuracy > demoSession.radiusMeters) {
-          setError('Your location is too imprecise near the edge of the check-in area. Try again with a clearer GPS signal.');
-          return;
-        }
+      if (!writeSessionValue(sessionStorageKeys.confirmed, 'true')) {
+        setScheduleFeedback(status, 'This tab could not save the demo check-in state. Please try again.', true);
+        button.disabled = false;
+        button.querySelector('span').textContent = 'Try again';
+        return;
+      }
 
-        status.classList.remove('is-error');
-        status.textContent = 'Location confirmed. Opening the demo check-in…';
-        if (!writeSessionValue(sessionStorageKeys.confirmed, 'true')) {
-          setError('This tab could not save the demo check-in state. Please try again.');
-          return;
-        }
-        window.location.assign(CHECK_IN_PATH);
-      },
-      (error) => {
-        if (activeRequest !== requestNumber || !dialog.open) return;
+      setScheduleFeedback(status, 'Location confirmed. Opening the demo check-in…');
+      window.location.assign(CHECK_IN_PATH);
+    },
+    (error) => {
+      const messages = {
+        1: 'Location access was denied. Allow it in your browser settings, then try again.',
+        2: 'Your location could not be determined. Check that location services are enabled and try again.',
+        3: 'The location request timed out. Try again when location services are available.',
+      };
+      setScheduleFeedback(
+        status,
+        messages[error.code] || 'Unable to check your location. Please try again.',
+        true,
+      );
+      button.disabled = false;
+      button.querySelector('span').textContent = 'Try again';
+    },
+    { enableHighAccuracy: true, maximumAge: 0, timeout: 15_000 },
+  );
+}
 
-        const messages = {
-          1: 'Location access was denied. Allow it in your browser settings, then try again.',
-          2: 'Your location could not be determined. Check that location services are enabled and try again.',
-          3: 'The location request timed out. Try again when location services are available.',
-        };
-        setError(messages[error.code] || 'Unable to check your location. Please try again.');
-      },
-      { enableHighAccuracy: true, maximumAge: 0, timeout: 15_000 },
-    );
-  };
+function renderScheduleCheckIn() {
+  const pageType = document.body.dataset.page;
+  if (!page || !demoSession || !['student-schedule', 'student-dashboard'].includes(pageType)) return;
 
-  closeButton.addEventListener('click', closePrompt);
-  dismissButton.addEventListener('click', closePrompt);
-  confirmButton.addEventListener('click', checkLocation);
-  dialog.addEventListener('cancel', (event) => {
-    event.preventDefault();
-    closePrompt();
-  });
-  dialog.addEventListener('click', (event) => {
-    if (event.target === dialog) closePrompt();
-  });
+  const activeLecture = page.querySelector(`[data-schedule-event="${demoSession.eventKey}"]`);
+  const button = activeLecture?.querySelector('[data-schedule-checkin]');
+  const statusSelector = pageType === 'student-dashboard'
+    ? '[data-dashboard-checkin-status]'
+    : '[data-schedule-checkin-status]';
+  const status = page.querySelector(statusSelector);
+  if (!button || !status) return;
 
-  dialog.showModal();
-  closeButton.focus();
+  button.hidden = false;
+  if (readSessionValue(sessionStorageKeys.confirmed) === 'true') {
+    button.disabled = true;
+    button.querySelector('span').textContent = 'Checked in (demo)';
+    setScheduleFeedback(status, 'Your location passed the demo check. No official attendance record was created.');
+    return;
+  }
+
+  button.addEventListener('click', () => checkScheduleLocation(button, status));
 }
 
 function renderCheckInPage() {
@@ -224,7 +183,7 @@ function renderCheckInPage() {
     state.classList.add('attendance-checkin__state--waiting');
     title.textContent = 'No check-in to show';
     description.textContent =
-      'Return to the Attendance page and confirm your presence while the demo session is active.';
+      'Return to the Schedule page and check in from the active lecture while the demo session is active.';
     return;
   }
 
@@ -235,4 +194,4 @@ function renderCheckInPage() {
 }
 
 renderCheckInPage();
-openAttendancePrompt();
+renderScheduleCheckIn();

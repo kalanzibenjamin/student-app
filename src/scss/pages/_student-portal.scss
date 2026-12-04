@@ -280,6 +280,7 @@ html[data-theme="light"] .student-layout .student-sidebar {
   min-height: 5rem;
   padding: 1rem clamp(1.25rem, 4vw, 3rem);
   border-bottom: 1px solid var(--portal-border);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
 }
 
 .student-topbar h1,
@@ -1097,6 +1098,7 @@ body.light-mode .auth-registration a,
 @media (max-width: 900px) {
   .student-layout {
     grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
   }
 
   .student-sidebar {

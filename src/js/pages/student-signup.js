@@ -78,7 +78,7 @@ if (form) {
 
     if (!input.checkValidity()) {
       input.setAttribute('aria-invalid', 'true');
-      showMessage('Enter a valid registration number, for example 24/U/EEE/05433/PE.', 'error');
+      showMessage('Enter a valid registration number, for example 26/U/EEE/05433/PE.', 'error');
       input.focus();
       return;
     }
