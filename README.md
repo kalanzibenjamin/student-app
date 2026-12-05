@@ -9,11 +9,13 @@ Independent static frontend for the university student portal.
 | Login and registration gateway | `/` |
 | Dashboard and notifications bell | `/pages/dashboard/` |
 | Class schedule | `/pages/schedule/` |
+| Upcoming campus events | `/pages/events/` |
 | Attendance and QR | `/pages/attendance/` |
 | Course materials | `/pages/course-materials/` |
 | Settings (GPS, language, password) | `/pages/settings/` |
 | Notifications | `/pages/notifications/` |
 | Profile | `/pages/profile/` |
+| Reports | `/pages/reports/` |
 | Help and support | `/pages/help-support/` |
 
 Page titles use the `Page Name | Student Portal` format. Authentication, attendance, account settings, and academic data are page scaffolds until the corresponding services are connected.

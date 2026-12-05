@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reports | Student Portal</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="/src/scss/main.scss">
+</head>
+<body class="student-portal-page" data-page="student-reports">
+  <div class="student-layout">
+    <div data-student-navigation></div>
+    <div class="student-main">
+      <header class="student-topbar">
+        <h1>Reports</h1>
+        <a class="student-notification-link" href="/pages/notifications/" aria-label="Notifications">
+          <i class="fas fa-bell" aria-hidden="true"></i>
+          <span class="student-notification-count" data-count="0" hidden>0</span>
+        </a>
+      </header>
+      <main class="student-content student-page reports-page">
+        <section class="reports-intro" aria-labelledby="reports-page-title">
+          <span class="reports-intro__icon" aria-hidden="true"><i class="fas fa-flag"></i></span>
+          <div>
+            <p class="student-kicker">Help improve campus</p>
+            <h2 id="reports-page-title">Report a general issue</h2>
+            <p>Tell us about a portal problem, campus facility, or student service that needs attention.</p>
+          </div>
+        </section>
+
+        <section class="student-card reports-form-card" aria-labelledby="reports-form-title">
+          <div class="reports-form-card__heading">
+            <h2 id="reports-form-title">What would you like to report?</h2>
+            <p>Reports here are for general issues. They do not create Community Record entries or change anyone’s points.</p>
+          </div>
+          <p class="reports-demo-note">
+            <i class="fas fa-circle-info" aria-hidden="true"></i>
+            Demo only: reports are not sent or saved.
+          </p>
+          <form class="reports-form" data-report-form method="post">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="report-category">Category <span class="required" aria-hidden="true">*</span></label>
+                <select class="form-control" id="report-category" name="category" required>
+                  <option value="">Choose a category</option>
+                  <option value="portal">Portal or technical issue</option>
+                  <option value="facilities">Campus facilities</option>
+                  <option value="service">Student service</option>
+                  <option value="suggestion">Suggestion</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="report-location">Location <span class="form-hint">(optional)</span></label>
+                <input class="form-control" id="report-location" name="location" type="text" maxlength="120" placeholder="Building, room, or area">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="report-subject">Subject <span class="required" aria-hidden="true">*</span></label>
+              <input class="form-control" id="report-subject" name="subject" type="text" maxlength="120" required placeholder="Briefly describe the issue">
+            </div>
+            <div class="form-group">
+              <label for="report-description">Description <span class="required" aria-hidden="true">*</span></label>
+              <textarea class="form-control" id="report-description" name="description" rows="5" maxlength="1200" required placeholder="Include what happened and any details that could help resolve it."></textarea>
+            </div>
+            <div class="reports-form__actions">
+              <button class="student-button" type="submit">
+                <i class="fas fa-paper-plane" aria-hidden="true"></i>
+                <span>Submit report</span>
+              </button>
+            </div>
+            <p class="reports-form__status" data-report-status role="status" aria-live="polite" hidden></p>
+          </form>
+        </section>
+      </main>
+    </div>
+  </div>
+  <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle theme"><i class="fas fa-moon" aria-hidden="true"></i></button>
+  <script type="module" src="/src/js/app-main.js"></script>
+  <script type="module" src="/src/js/main.js"></script>
+</body>
+</html>

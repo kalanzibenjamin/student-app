@@ -23,6 +23,8 @@ import './components/cards.js';
 import './components/filters.js';
 import './components/dropdowns.js';
 import './pages/student-notifications.js';
+import './pages/student-events.js';
+import './pages/student-reports.js';
 import './pages/student-profile.js';
 import './pages/student-settings.js';
 import './pages/student-help.js';

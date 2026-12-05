@@ -1,3 +1,9 @@
+import {
+  DEMO_CAMPUS_ATTENDANCE_LOCATION,
+  checkCurrentLocation,
+  getLocationErrorMessage,
+} from '../shared/attendance-location.js';
+
 // Set false to disable the mock until a real active-session service is connected.
 const ATTENDANCE_DEMO_ENABLED = true;
 const CHECK_IN_PATH = '/pages/attendance/check-in/';
@@ -8,9 +14,7 @@ const demoSession = ATTENDANCE_DEMO_ENABLED
       courseCode: 'DBS 2301',
       courseName: 'Database Systems',
       venue: 'ICT Building - Room 2',
-      latitude: 0.3476,
-      longitude: 32.6293,
-      radiusMeters: 150,
+      ...DEMO_CAMPUS_ATTENDANCE_LOCATION,
     }
   : null;
 
@@ -39,20 +43,6 @@ function writeSessionValue(key, value) {
   }
 }
 
-function distanceBetweenMeters(latitudeA, longitudeA, latitudeB, longitudeB) {
-  const earthRadiusMeters = 6_371_000;
-  const toRadians = (degrees) => (degrees * Math.PI) / 180;
-  const latitudeDifference = toRadians(latitudeB - latitudeA);
-  const longitudeDifference = toRadians(longitudeB - longitudeA);
-  const haversine =
-    Math.sin(latitudeDifference / 2) ** 2 +
-    Math.cos(toRadians(latitudeA)) *
-      Math.cos(toRadians(latitudeB)) *
-      Math.sin(longitudeDifference / 2) ** 2;
-
-  return earthRadiusMeters * 2 * Math.atan2(Math.sqrt(haversine), Math.sqrt(1 - haversine));
-}
-
 function setScheduleFeedback(status, message, isError = false) {
   status.hidden = false;
   status.textContent = message;
@@ -60,49 +50,12 @@ function setScheduleFeedback(status, message, isError = false) {
 }
 
 function checkScheduleLocation(button, status) {
-  if (!navigator.geolocation) {
-    setScheduleFeedback(status, 'Location services are unavailable in this browser.', true);
-    return;
-  }
-
   button.disabled = true;
   button.querySelector('span').textContent = 'Checking location…';
   setScheduleFeedback(status, 'Allow location access to check whether you are near the lecture venue.');
 
-  navigator.geolocation.getCurrentPosition(
-    (position) => {
-      const distance = distanceBetweenMeters(
-        position.coords.latitude,
-        position.coords.longitude,
-        demoSession.latitude,
-        demoSession.longitude,
-      );
-      const accuracy = Number.isFinite(position.coords.accuracy)
-        ? position.coords.accuracy
-        : 0;
-
-      if (distance > demoSession.radiusMeters) {
-        setScheduleFeedback(
-          status,
-          `You appear to be about ${Math.round(distance)} m from the venue. Move closer and try again.`,
-          true,
-        );
-        button.disabled = false;
-        button.querySelector('span').textContent = 'Try again';
-        return;
-      }
-
-      if (distance + accuracy > demoSession.radiusMeters) {
-        setScheduleFeedback(
-          status,
-          'Your location is too imprecise near the edge of the check-in area. Try again with a clearer GPS signal.',
-          true,
-        );
-        button.disabled = false;
-        button.querySelector('span').textContent = 'Try again';
-        return;
-      }
-
+  checkCurrentLocation(demoSession)
+    .then(() => {
       if (!writeSessionValue(sessionStorageKeys.confirmed, 'true')) {
         setScheduleFeedback(status, 'This tab could not save the demo check-in state. Please try again.', true);
         button.disabled = false;
@@ -112,23 +65,12 @@ function checkScheduleLocation(button, status) {
 
       setScheduleFeedback(status, 'Location confirmed. Opening the demo check-in…');
       window.location.assign(CHECK_IN_PATH);
-    },
-    (error) => {
-      const messages = {
-        1: 'Location access was denied. Allow it in your browser settings, then try again.',
-        2: 'Your location could not be determined. Check that location services are enabled and try again.',
-        3: 'The location request timed out. Try again when location services are available.',
-      };
-      setScheduleFeedback(
-        status,
-        messages[error.code] || 'Unable to check your location. Please try again.',
-        true,
-      );
+    })
+    .catch((error) => {
+      setScheduleFeedback(status, getLocationErrorMessage(error), true);
       button.disabled = false;
       button.querySelector('span').textContent = 'Try again';
-    },
-    { enableHighAccuracy: true, maximumAge: 0, timeout: 15_000 },
-  );
+    });
 }
 
 function renderScheduleCheckIn() {

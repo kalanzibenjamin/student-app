@@ -40,6 +40,33 @@ if (notificationsPage) {
     });
   });
 
+  function updateExpandButtons() {
+    items.forEach((item) => {
+      const button = item.querySelector('[data-notification-expand]');
+      const message = item.querySelector('[data-notification-message]');
+      if (!button || !message) return;
+
+      const expanded = button.getAttribute('aria-expanded') === 'true';
+      button.hidden = !expanded && message.scrollHeight <= message.clientHeight + 1;
+    });
+  }
+
+  items.forEach((item) => {
+    const button = item.querySelector('[data-notification-expand]');
+    const message = item.querySelector('[data-notification-message]');
+    if (!button || !message) return;
+
+    button.addEventListener('click', () => {
+      const expanded = button.getAttribute('aria-expanded') === 'true';
+      message.classList.toggle('is-expanded', !expanded);
+      button.setAttribute('aria-expanded', String(!expanded));
+      button.textContent = expanded ? 'Read more' : 'Show less';
+      updateExpandButtons();
+    });
+  });
+  window.addEventListener('resize', updateExpandButtons);
+  updateExpandButtons();
+
   items.forEach((item) => {
     item.querySelector('[data-mark-read]')?.addEventListener('click', () => {
       item.classList.remove('is-unread');

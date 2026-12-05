@@ -7,6 +7,19 @@ if (assistantPage) {
   const thread = assistantPage.querySelector('[data-assistant-thread]');
   const scrollSegments = [...assistantPage.querySelectorAll('[data-assistant-scroll-segment]')];
   const status = assistantPage.querySelector('[data-assistant-status]');
+  const studentMain = assistantPage.closest('.student-main');
+  const visualViewport = window.visualViewport;
+
+  function updateAssistantViewport() {
+    if (!studentMain) return;
+
+    const viewportTop = Math.max(0, visualViewport?.offsetTop || 0);
+    const viewportHeight = visualViewport?.height || window.innerHeight;
+    const keyboardInset = Math.max(0, window.innerHeight - viewportHeight - viewportTop);
+
+    studentMain.style.setProperty('--assistant-viewport-top', `${viewportTop}px`);
+    studentMain.style.setProperty('--assistant-keyboard-inset', `${keyboardInset}px`);
+  }
 
   function updateSendButton() {
     sendButton.disabled = input.value.trim().length === 0;
@@ -40,6 +53,12 @@ if (assistantPage) {
   });
   thread.addEventListener('scroll', updateScrollIndicator, { passive: true });
   window.addEventListener('resize', updateScrollIndicator);
+  window.addEventListener('resize', updateAssistantViewport);
+  visualViewport?.addEventListener('resize', updateAssistantViewport);
+  visualViewport?.addEventListener('resize', updateScrollIndicator);
+  visualViewport?.addEventListener('scroll', updateAssistantViewport);
+  input.addEventListener('focus', updateAssistantViewport);
+  input.addEventListener('blur', updateAssistantViewport);
 
   assistantPage.querySelectorAll('[data-assistant-prompt]').forEach((prompt) => {
     prompt.addEventListener('click', () => {
@@ -82,4 +101,5 @@ if (assistantPage) {
   });
 
   updateScrollIndicator();
+  updateAssistantViewport();
 }

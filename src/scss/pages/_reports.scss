@@ -1,0 +1,137 @@
+.reports-page {
+  gap: 1.25rem;
+}
+
+.reports-intro,
+.reports-form-card {
+  @extend .glass;
+  border: 1px solid var(--glass-border);
+  border-radius: 1rem;
+  background: var(--glass-bg);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+}
+
+.reports-intro {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: clamp(1.1rem, 3vw, 1.6rem);
+}
+
+.reports-intro__icon {
+  display: grid;
+  width: 3.25rem;
+  height: 3.25rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgba(79, 158, 255, 0.24);
+  border-radius: 0.9rem;
+  color: var(--portal-accent);
+  background: rgba(79, 158, 255, 0.1);
+  font-size: 1.15rem;
+}
+
+.reports-intro h2 {
+  margin: 0;
+  color: var(--portal-text);
+  font-size: clamp(1.2rem, 3vw, 1.55rem);
+  letter-spacing: -0.03em;
+}
+
+.reports-intro > div > p:last-child {
+  margin: 0.4rem 0 0;
+  color: var(--portal-muted);
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+
+.reports-form-card {
+  padding: 1.25rem;
+}
+
+.reports-form-card__heading h2 {
+  margin: 0;
+  color: var(--portal-text);
+  font-size: 1rem;
+}
+
+.reports-form-card__heading p {
+  margin: 0.4rem 0 0;
+  color: var(--portal-muted);
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+
+.reports-demo-note {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1rem 0;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--portal-border);
+  border-radius: 0.7rem;
+  color: var(--portal-muted);
+  font-size: 0.76rem;
+}
+
+.reports-demo-note i {
+  color: var(--portal-accent);
+}
+
+.reports-form {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.reports-form .form-group {
+  margin-bottom: 0.85rem;
+}
+
+.reports-form .form-group label {
+  color: var(--portal-text);
+}
+
+.reports-form .form-hint {
+  color: var(--portal-muted);
+}
+
+.reports-form__actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.25rem;
+}
+
+.reports-form__actions .student-button {
+  gap: 0.5rem;
+}
+
+.reports-form__status {
+  margin: 0.25rem 0 0;
+  padding: 0.8rem;
+  border: 1px solid color-mix(in srgb, var(--portal-accent) 28%, var(--portal-border));
+  border-radius: 0.7rem;
+  color: var(--portal-text);
+  background: color-mix(in srgb, var(--portal-accent) 8%, transparent);
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+
+.reports-form__status[hidden] {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .reports-intro {
+    align-items: flex-start;
+  }
+
+  .reports-form-card {
+    padding: 1rem;
+  }
+
+  .reports-form__actions .student-button {
+    width: 100%;
+  }
+}

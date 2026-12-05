@@ -1,0 +1,378 @@
+.events-intro,
+.event-card {
+  @extend .glass;
+  border: 1px solid var(--glass-border);
+  border-radius: 1rem;
+  background: var(--glass-bg);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+}
+
+.events-intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem;
+}
+
+.events-intro > div {
+  max-width: 42rem;
+}
+
+.events-eyebrow {
+  margin: 0 0 0.35rem;
+  color: var(--portal-accent);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.events-intro h2 {
+  margin: 0;
+  color: var(--portal-text);
+  font-size: clamp(1.2rem, 3vw, 1.65rem);
+  letter-spacing: -0.03em;
+}
+
+.events-intro p:last-child {
+  margin: 0.45rem 0 0;
+  color: var(--portal-muted);
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+.events-intro__icon {
+  display: grid;
+  width: 3.75rem;
+  height: 3.75rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgba(79, 158, 255, 0.24);
+  border-radius: 1rem;
+  color: var(--portal-accent);
+  background: rgba(79, 158, 255, 0.1);
+  font-size: 1.35rem;
+}
+
+.events-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.events-filters {
+  display: flex;
+  gap: 0.35rem;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 0.35rem;
+  border: 1px solid var(--portal-border);
+  border-radius: 0.75rem;
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+}
+
+.events-filters button {
+  min-height: 2.35rem;
+  flex: 0 0 auto;
+  padding: 0 0.75rem;
+  border: 0;
+  border-radius: 0.55rem;
+  color: var(--portal-muted);
+  background: transparent;
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.events-filters button.is-active {
+  color: var(--text-interaction);
+  background: var(--bg-active);
+}
+
+.events-filters button:focus-visible {
+  outline: 2px solid var(--portal-accent);
+  outline-offset: 2px;
+}
+
+.events-count {
+  flex: 0 0 auto;
+  margin: 0;
+  color: var(--portal-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.events-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.event-card {
+  display: grid;
+  grid-template-columns: 4.25rem minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem;
+  padding: 1rem;
+  transition: border-color 0.18s ease, transform 0.18s ease;
+}
+
+.event-card[hidden] {
+  display: none;
+}
+
+.event-card:hover {
+  transform: translateY(-1px);
+  border-color: rgba(79, 158, 255, 0.42);
+}
+
+.event-card__date {
+  display: grid;
+  min-height: 4.5rem;
+  align-content: center;
+  justify-items: center;
+  gap: 0.05rem;
+  border: 1px solid rgba(79, 158, 255, 0.22);
+  border-radius: 0.8rem;
+  color: var(--portal-accent);
+  background: rgba(79, 158, 255, 0.08);
+}
+
+.event-card__date strong {
+  color: var(--portal-text);
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
+
+.event-card__date span {
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.event-card__date--guild {
+  border-color: rgba(155, 110, 228, 0.25);
+  color: #b79ae9;
+  background: rgba(155, 110, 228, 0.1);
+}
+
+.event-card__date--clubs {
+  border-color: rgba(73, 201, 154, 0.25);
+  color: var(--portal-success);
+  background: rgba(73, 201, 154, 0.1);
+}
+
+.event-card__date--sports {
+  border-color: rgba(245, 171, 82, 0.25);
+  color: #f5ab52;
+  background: rgba(245, 171, 82, 0.1);
+}
+
+.event-card__content {
+  min-width: 0;
+}
+
+.event-card__topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.event-card__category {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.5rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  color: var(--portal-accent);
+  background: rgba(79, 158, 255, 0.1);
+  font-size: 0.62rem;
+  font-weight: 750;
+}
+
+.event-card__category--guild {
+  color: #b79ae9;
+  background: rgba(155, 110, 228, 0.12);
+}
+
+.event-card__category--clubs {
+  color: var(--portal-success);
+  background: rgba(73, 201, 154, 0.1);
+}
+
+.event-card__category--sports {
+  color: #f5ab52;
+  background: rgba(245, 171, 82, 0.1);
+}
+
+.event-card__topline time {
+  color: var(--portal-muted);
+  font-size: 0.68rem;
+  font-weight: 650;
+  text-align: right;
+}
+
+.event-card__content h3 {
+  margin: 0.45rem 0 0.25rem;
+  color: var(--portal-text);
+  font-size: 0.9rem;
+}
+
+.event-card__content > p {
+  margin: 0;
+  color: var(--portal-muted);
+  font-size: 0.74rem;
+  line-height: 1.55;
+}
+
+.event-card__details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1rem;
+  margin-top: 0.75rem;
+}
+
+.event-card__details span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--portal-muted);
+  font-size: 0.67rem;
+}
+
+.event-card__details i {
+  color: var(--portal-accent);
+}
+
+.event-card__attendance {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.85rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--portal-border);
+}
+
+.event-card__attendance-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--portal-success);
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.event-card__checkin {
+  display: inline-flex;
+  min-height: 2.4rem;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--portal-accent);
+  border-radius: 0.65rem;
+  color: #fff;
+  background: var(--portal-accent);
+  font: inherit;
+  font-size: 0.7rem;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.event-card__checkin:hover,
+.event-card__checkin:focus-visible {
+  filter: brightness(1.08);
+}
+
+.event-card__checkin:focus-visible {
+  outline: 2px solid var(--portal-accent);
+  outline-offset: 2px;
+}
+
+.event-card__checkin:disabled {
+  cursor: default;
+  opacity: 0.8;
+}
+
+.event-card__attendance-status {
+  margin: 0.45rem 0 0;
+  color: var(--portal-muted);
+  font-size: 0.68rem;
+  line-height: 1.5;
+}
+
+.event-card__attendance-status.is-error {
+  color: #d84f61;
+}
+
+.event-card__attendance-status[hidden] {
+  display: none;
+}
+
+.events-empty {
+  display: grid;
+  min-height: 8rem;
+  place-items: center;
+  margin: 0;
+  padding: 1rem;
+  border: 1px dashed var(--portal-border);
+  border-radius: 1rem;
+  color: var(--portal-muted);
+  text-align: center;
+}
+
+.events-empty[hidden] {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .events-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .events-filters {
+    width: 100%;
+  }
+
+  .events-count {
+    align-self: flex-end;
+  }
+
+  .event-card {
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+    gap: 0.75rem;
+    padding: 0.8rem;
+  }
+
+  .event-card__date {
+    min-height: 4rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .events-intro {
+    padding: 1rem;
+  }
+
+  .events-intro__icon {
+    width: 3rem;
+    height: 3rem;
+    font-size: 1.05rem;
+  }
+
+  .event-card__topline {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+}

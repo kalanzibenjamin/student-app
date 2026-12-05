@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Events | Student Portal</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="/src/scss/main.scss">
+</head>
+<body class="student-portal-page" data-page="student-events">
+  <div class="student-layout">
+    <div data-student-navigation></div>
+    <div class="student-main">
+      <header class="student-topbar">
+        <h1>Events</h1>
+        <a class="student-notification-link" href="/pages/notifications/" aria-label="Notifications">
+          <i class="fas fa-bell" aria-hidden="true"></i>
+          <span class="student-notification-count" data-count="0" hidden>0</span>
+        </a>
+      </header>
+      <main class="student-content student-page events-page">
+        <section class="events-intro" aria-labelledby="events-page-title">
+          <div>
+            <p class="events-eyebrow">Campus life</p>
+            <h2 id="events-page-title">Find your next campus event</h2>
+            <p>Explore academic, guild, club, and sports events happening around campus.</p>
+          </div>
+          <span class="events-intro__icon" aria-hidden="true"><i class="fas fa-calendar-check"></i></span>
+        </section>
+
+        <section class="events-toolbar" aria-label="Filter events">
+          <div class="events-filters" role="group" aria-label="Filter events by category">
+            <button type="button" class="is-active" data-event-filter="all" aria-pressed="true">All events</button>
+            <button type="button" data-event-filter="academic" aria-pressed="false">Academic</button>
+            <button type="button" data-event-filter="guild" aria-pressed="false">Guild</button>
+            <button type="button" data-event-filter="clubs" aria-pressed="false">Clubs</button>
+            <button type="button" data-event-filter="sports" aria-pressed="false">Sports</button>
+          </div>
+          <p class="events-count" data-events-count aria-live="polite"></p>
+        </section>
+
+        <section class="events-list" aria-label="Upcoming events">
+          <article class="event-card" data-event-category="academic">
+            <div class="event-card__date">
+              <span>DEC</span>
+              <strong>09</strong>
+              <span>WED</span>
+            </div>
+            <div class="event-card__content">
+              <div class="event-card__topline">
+                <span class="event-card__category event-card__category--academic">Academic</span>
+                <time datetime="2026-12-09T10:00">10:00 AM – 12:00 PM</time>
+              </div>
+              <h3>Semester study skills workshop</h3>
+              <p>Practical guidance on planning your study time, preparing for assessments, and finding academic support.</p>
+              <div class="event-card__details">
+                <span><i class="fas fa-location-dot" aria-hidden="true"></i> Main Library, Room 2</span>
+                <span><i class="fas fa-user" aria-hidden="true"></i> Academic Affairs</span>
+              </div>
+              <div class="event-card__attendance" data-event-attendance-open="true" data-event-id="study-skills-workshop">
+                <span class="event-card__attendance-label"><i class="fas fa-location-crosshairs" aria-hidden="true"></i> Attendance demo open</span>
+                <button class="event-card__checkin" type="button" data-event-checkin>
+                  <i class="fas fa-location-crosshairs" aria-hidden="true"></i>
+                  <span>I’m present</span>
+                </button>
+              </div>
+              <p class="event-card__attendance-status" data-event-attendance-status role="status" aria-live="polite" hidden></p>
+            </div>
+          </article>
+
+          <article class="event-card" data-event-category="guild">
+            <div class="event-card__date event-card__date--guild">
+              <span>DEC</span>
+              <strong>12</strong>
+              <span>SAT</span>
+            </div>
+            <div class="event-card__content">
+              <div class="event-card__topline">
+                <span class="event-card__category event-card__category--guild">Guild</span>
+                <time datetime="2026-12-12T14:00">2:00 PM – 4:00 PM</time>
+              </div>
+              <h3>Student guild town hall</h3>
+              <p>Meet student leaders, hear campus updates, and share questions during an open student forum.</p>
+              <div class="event-card__details">
+                <span><i class="fas fa-location-dot" aria-hidden="true"></i> University Auditorium</span>
+                <span><i class="fas fa-user" aria-hidden="true"></i> Student Guild</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="event-card" data-event-category="clubs">
+            <div class="event-card__date event-card__date--clubs">
+              <span>DEC</span>
+              <strong>16</strong>
+              <span>WED</span>
+            </div>
+            <div class="event-card__content">
+              <div class="event-card__topline">
+                <span class="event-card__category event-card__category--clubs">Clubs</span>
+                <time datetime="2026-12-16T13:00">1:00 PM – 3:00 PM</time>
+              </div>
+              <h3>Student clubs open afternoon</h3>
+              <p>Discover student clubs, meet their members, and learn how to take part in activities this semester.</p>
+              <div class="event-card__details">
+                <span><i class="fas fa-location-dot" aria-hidden="true"></i> Main Campus Courtyard</span>
+                <span><i class="fas fa-user" aria-hidden="true"></i> Student Clubs Council</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="event-card" data-event-category="sports">
+            <div class="event-card__date event-card__date--sports">
+              <span>DEC</span>
+              <strong>19</strong>
+              <span>SAT</span>
+            </div>
+            <div class="event-card__content">
+              <div class="event-card__topline">
+                <span class="event-card__category event-card__category--sports">Sports</span>
+                <time datetime="2026-12-19T15:00">3:00 PM – 5:00 PM</time>
+              </div>
+              <h3>Inter-faculty football final</h3>
+              <p>Come support the finalist teams and enjoy an afternoon of university football.</p>
+              <div class="event-card__details">
+                <span><i class="fas fa-location-dot" aria-hidden="true"></i> University Sports Ground</span>
+                <span><i class="fas fa-user" aria-hidden="true"></i> Sports Office</span>
+              </div>
+            </div>
+          </article>
+        </section>
+        <p class="events-empty" data-events-empty role="status" hidden>No upcoming events in this category.</p>
+      </main>
+    </div>
+  </div>
+  <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle theme"><i class="fas fa-moon" aria-hidden="true"></i></button>
+  <script type="module" src="/src/js/app-main.js"></script>
+  <script type="module" src="/src/js/main.js"></script>
+</body>
+</html>
