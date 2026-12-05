@@ -33,6 +33,7 @@ import './pages/student-assistant.js';
 // 3. PAGE-SPECIFIC (Load based on page)
 // ========================================
 import './pages/student-signup.js';
+import './pages/student-login.js';
 import './pages/student-schedule.js';
 import './pages/student-attendance.js';
 import './pages/student-attendance-session.js';
