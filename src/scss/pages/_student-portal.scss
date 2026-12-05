@@ -708,6 +708,8 @@ body.student-account-open .student-topbar {
 
 .auth-page {
   --auth-border: rgba(255, 255, 255, 0.13);
+  --auth-card-bg: rgba(18, 32, 52, 0.66);
+  --auth-card-border: rgba(150, 190, 245, 0.22);
   --auth-input-bg: rgba(255, 255, 255, 0.08);
   --auth-input-focus-bg: rgba(255, 255, 255, 0.09);
   --portal-text: #f0f4fb;
@@ -794,9 +796,9 @@ body.student-account-open .student-topbar {
   @extend .glass;
   padding: 1.15rem 1.15rem 1.25rem;
   border-radius: 0.75rem;
-  background: var(--glass-bg);
+  background: var(--auth-card-bg);
   box-shadow: var(--glass-shadow);
-  border-color: var(--glass-border);
+  border-color: var(--auth-card-border);
   transition:
     background 0.3s ease,
     border-color 0.3s ease,
@@ -1087,6 +1089,8 @@ html.light-mode .auth-page,
 .auth-page.light-mode,
 html[data-theme="light"] .auth-page {
   --auth-border: rgba(28, 48, 76, 0.12);
+  --auth-card-bg: rgba(255, 255, 255, 0.72);
+  --auth-card-border: rgba(28, 48, 76, 0.12);
   --auth-input-bg: rgba(255, 255, 255, 0.72);
   --auth-input-focus-bg: rgba(255, 255, 255, 0.88);
   --portal-text: #172033;
@@ -1099,9 +1103,9 @@ body.light-mode .auth-card,
 html.light-mode .auth-card,
 .auth-page.light-mode .auth-card,
 html[data-theme="light"] .auth-card {
-  background: var(--light-glass-bg, rgba(255, 255, 255, 0.66));
+  background: var(--auth-card-bg);
   box-shadow: 0 24px 64px rgba(36, 58, 91, 0.12);
-  border-color: var(--glass-border);
+  border-color: var(--auth-card-border);
 }
 
 body.light-mode .auth-field input,
@@ -1271,10 +1275,11 @@ body.light-mode .auth-registration a,
 }
 
 @media (max-width: 600px) {
-  .auth-shell {
+  .auth-shell:not(.auth-shell--wide) {
+    width: min(100% - 2rem, 340px);
     min-height: 100svh;
     justify-content: flex-start;
-    padding: max(1.25rem, env(safe-area-inset-top, 0px)) 0
+    padding: max(clamp(4rem, 12vh, 6rem), env(safe-area-inset-top, 0px)) 0
       calc(1rem + env(safe-area-inset-bottom, 0px));
   }
 
@@ -1290,4 +1295,12 @@ body.light-mode .auth-registration a,
   .auth-field input {
     font-size: 16px;
   }
+}
+
+// Keep auth cards frosted while touch-device styles simplify glass elsewhere.
+html.touch-device .auth-page .auth-card {
+  background: var(--auth-card-bg);
+  border-color: var(--auth-card-border);
+  backdrop-filter: blur(20px) saturate(155%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(155%) !important;
 }

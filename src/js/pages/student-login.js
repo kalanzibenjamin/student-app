@@ -13,8 +13,8 @@ if (loginPage) {
       passwordInput.type = showPassword ? 'text' : 'password';
       passwordToggle.setAttribute('aria-pressed', String(showPassword));
       passwordToggle.setAttribute('aria-label', showPassword ? 'Hide password' : 'Show password');
-      passwordIcon?.classList.toggle('fa-eye', !showPassword);
-      passwordIcon?.classList.toggle('fa-eye-slash', showPassword);
+      passwordIcon?.classList.toggle('fa-eye', showPassword);
+      passwordIcon?.classList.toggle('fa-eye-slash', !showPassword);
     });
   }
 }
