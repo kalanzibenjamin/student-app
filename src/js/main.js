@@ -26,6 +26,7 @@ import './pages/student-notifications.js';
 import './pages/student-profile.js';
 import './pages/student-settings.js';
 import './pages/student-help.js';
+import './pages/student-assistant.js';
 
 // 3. PAGE-SPECIFIC (Load based on page)
 // ========================================

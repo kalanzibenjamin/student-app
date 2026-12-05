@@ -7,6 +7,7 @@ if (settingsPage) {
   const languageSelect = settingsPage.querySelector('[data-setting-language]');
   const attendanceNotifications = settingsPage.querySelector('[data-setting-attendance-notifications]');
   const assignmentReminders = settingsPage.querySelector('[data-setting-assignment-reminders]');
+  const alternateToggle = settingsPage.querySelector('[data-setting-alternate]');
   const locationToggle = settingsPage.querySelector('[data-location-toggle]');
 
   function updateThemeChoices() {
@@ -52,6 +53,11 @@ if (settingsPage) {
       'clareon-assignment-reminders',
       String(assignmentReminders.checked),
     );
+  });
+
+  alternateToggle.checked = localStorage.getItem('clareon-alternate') === 'true';
+  alternateToggle.addEventListener('change', () => {
+    localStorage.setItem('clareon-alternate', String(alternateToggle.checked));
   });
 
   async function requestLocation() {

@@ -42,3 +42,11 @@ npm run preview
 Deploy the contents of `dist/` to this site's hosting provider. `dist/` is generated and should not be committed.
 
 Add site-specific domain, canonical URL, `CNAME`, and sitemap settings only when the production domain is finalized.
+
+## Install as an app
+
+The production build includes a web app manifest, app icons, and a service worker. Deploy it over HTTPS, then install it through your browser's native install option or menu (on iOS, use Share > Add to Home Screen). The site does not show its own install button.
+
+The service worker caches the built pages and static files and shows an offline message when an uncached page cannot be reached. Student data and API responses are not stored for offline use.
+
+The app icon images are reused and resized from KYU Radio in the local NexStudy project (source: https://nexstudy.me/), under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/); see `src/assets/favicon/ATTRIBUTION.txt`. The app name is KYU Student. The Inter variable font files are distributed under the SIL Open Font License; the license is included in `src/assets/fonts/OFL.txt`.

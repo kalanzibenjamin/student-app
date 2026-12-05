@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Assistant | Student Portal</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="/src/scss/main.scss">
+</head>
+<body class="student-portal-page" data-page="student-assistant">
+  <div class="student-layout">
+    <div data-student-navigation></div>
+    <div class="student-main">
+      <header class="student-topbar">
+        <h1>Assistant</h1>
+        <a class="student-notification-link" href="/pages/notifications/" aria-label="Notifications">
+          <i class="fas fa-bell" aria-hidden="true"></i>
+          <span class="student-notification-count" data-count="0" hidden>0</span>
+        </a>
+      </header>
+      <main class="student-content student-page assistant-page">
+        <section class="assistant-chat" aria-label="Assistant chat room">
+          <div class="assistant-chat__history-wrap">
+            <div class="assistant-chat__history" data-assistant-thread role="log" aria-label="Sample conversation">
+              <div class="assistant-chat__date"><span>Sample exchange</span></div>
+
+              <article class="assistant-message assistant-message--assistant">
+                <div class="assistant-message__body">
+                  <div class="assistant-message__meta"><strong>Student assistant</strong><span>Example</span></div>
+                  <div class="assistant-message__bubble">
+                    <p>Hi! I can help you find your way around the student portal. What would you like to know?</p>
+                  </div>
+                </div>
+              </article>
+
+              <article class="assistant-message assistant-message--user">
+                <div class="assistant-message__body">
+                  <div class="assistant-message__meta"><strong>You</strong><span>Example</span></div>
+                  <div class="assistant-message__bubble">
+                    <p>Where can I find my course materials?</p>
+                  </div>
+                </div>
+              </article>
+
+              <article class="assistant-message assistant-message--assistant">
+                <div class="assistant-message__body">
+                  <div class="assistant-message__meta"><strong>Student assistant</strong><span>Example</span></div>
+                  <div class="assistant-message__bubble">
+                    <p>Open <a href="/pages/course-materials/">Course Materials</a> from the sidebar, then choose a course to see its resources.</p>
+                  </div>
+                </div>
+              </article>
+
+              <div class="assistant-prompts" aria-label="Suggested questions">
+                <button type="button" class="assistant-prompt" data-assistant-prompt="Where can I see my class schedule?">
+                  <i class="fas fa-calendar-days" aria-hidden="true"></i>
+                  <span>View my schedule</span>
+                </button>
+                <button type="button" class="assistant-prompt" data-assistant-prompt="How do I check my attendance?">
+                  <i class="fas fa-clipboard-check" aria-hidden="true"></i>
+                  <span>Check attendance</span>
+                </button>
+              </div>
+            </div>
+            <div class="assistant-scroll-indicator" data-assistant-scroll-indicator aria-hidden="true">
+              <span data-assistant-scroll-segment></span>
+              <span data-assistant-scroll-segment></span>
+              <span data-assistant-scroll-segment></span>
+              <span data-assistant-scroll-segment></span>
+              <span data-assistant-scroll-segment></span>
+            </div>
+          </div>
+
+          <div class="assistant-chat__footer">
+            <form class="assistant-composer" data-assistant-form>
+              <label class="visually-hidden" for="assistant-message">Your message</label>
+              <textarea id="assistant-message" data-assistant-input rows="1" maxlength="2000" placeholder="Message the assistant..." autocomplete="off"></textarea>
+              <button class="assistant-composer__send" type="submit" data-assistant-send disabled aria-label="Send message">
+                <i class="fas fa-arrow-up" aria-hidden="true"></i>
+              </button>
+            </form>
+            <p class="assistant-chat__notice" data-assistant-status role="status" aria-live="polite">
+              Preview only. Messages appear here, but AI replies aren't connected.
+            </p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="/src/js/app-main.js"></script>
+  <script type="module" src="/src/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101827">
+    <title>You're offline | Student Portal</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: Inter, system-ui, sans-serif;
+        background: #101827;
+        color: #f3f6fb;
+      }
+
+      body {
+        display: grid;
+        min-height: 100vh;
+        place-items: center;
+        margin: 0;
+        padding: 1.5rem;
+        text-align: center;
+      }
+
+      main {
+        width: min(100%, 28rem);
+      }
+
+      img {
+        width: 7rem;
+        height: 7rem;
+        object-fit: contain;
+      }
+
+      h1 {
+        margin: 1.25rem 0 0.5rem;
+      }
+
+      p {
+        color: #b7c3d4;
+        line-height: 1.6;
+      }
+
+      button {
+        min-height: 2.75rem;
+        margin-top: 1rem;
+        padding: 0.65rem 1.1rem;
+        border: 0;
+        border-radius: 999px;
+        color: #fff;
+        background: #237fe5;
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <img src="/images/logo/kyu-logo.png" alt="Kyambogo University crest">
+      <h1>You're offline</h1>
+      <p>Reconnect to load this page. Pages you've already opened may still be available.</p>
+      <button type="button" onclick="location.reload()">Try again</button>
+    </main>
+  </body>
+</html>

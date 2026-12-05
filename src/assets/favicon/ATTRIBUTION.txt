@@ -1,0 +1,5 @@
+KYU Radio app icons
+
+Source: KYU Radio in the NexStudy project (https://nexstudy.me/)
+License: Creative Commons Attribution 3.0 Unported (https://creativecommons.org/licenses/by/3.0/)
+Changes: The 16x16 and 32x32 PNG favicons and favicon.ico were resized from the source app icon.

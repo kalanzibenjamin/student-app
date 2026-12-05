@@ -1,11 +1,8 @@
 import "./shared/i18n.js";
-import studentNavigation from "../../partials/student-navigation.html?raw";
 
 const navigationContainer = document.querySelector("[data-student-navigation]");
 
 if (navigationContainer) {
-  navigationContainer.innerHTML = studentNavigation;
-
   const savedStudent = (() => {
     try {
       return JSON.parse(localStorage.getItem("clareon-current-student") || "null");
@@ -252,4 +249,12 @@ if (navigationContainer) {
     updateNavigationToggle();
   });
   updateNavigationToggle();
+}
+
+if (import.meta.env.PROD && "serviceWorker" in navigator && window.isSecureContext) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/service-worker.js").catch((error) => {
+      console.error("Unable to register the student portal service worker.", error);
+    });
+  });
 }

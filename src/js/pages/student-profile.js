@@ -65,6 +65,12 @@ if (profilePage) {
     typeof saved?.expectedSemester === 'string' && saved.expectedSemester.trim()
       ? saved.expectedSemester.trim()
       : 'Semester 2';
+  const className = parsed?.className || '--';
+  const alternateClassNames = { Evening: 'Day', Day: 'Evening' };
+  const displayedClassName =
+    localStorage.getItem('clareon-alternate') === 'true'
+      ? alternateClassNames[className] || className
+      : className;
   const initials = name
     .split(/\s+/)
     .filter(Boolean)
@@ -104,6 +110,6 @@ if (profilePage) {
     element.textContent = parsed?.year || '--';
   });
   profilePage.querySelectorAll('[data-profile-class]').forEach((element) => {
-    element.textContent = parsed?.className || '--';
+    element.textContent = displayedClassName;
   });
 }

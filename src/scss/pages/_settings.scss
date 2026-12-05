@@ -16,6 +16,11 @@
   margin-bottom: 1rem;
 }
 
+.settings-section__heading--toggle {
+  align-items: center;
+  margin-bottom: 0;
+}
+
 .settings-section__heading p {
   margin: 0 0 0.15rem;
   color: var(--portal-accent);

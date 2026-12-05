@@ -48,6 +48,10 @@ export function setTheme(theme) {
   }
   
   root.setAttribute('data-theme', validTheme);
+  document.querySelector('meta[name="theme-color"]')?.setAttribute(
+    'content',
+    validTheme === THEME_LIGHT ? '#f5f7ff' : '#071c3a',
+  );
   
   // Save to localStorage
   localStorage.setItem(THEME_KEY, theme === THEME_SYSTEM ? THEME_SYSTEM : validTheme);
