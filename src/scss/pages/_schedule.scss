@@ -67,6 +67,15 @@
   background: var(--glass-bg);
 }
 
+.schedule-empty {
+  margin: 0;
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid var(--portal-border);
+  color: var(--portal-muted);
+  font-size: 0.78rem;
+  text-align: center;
+}
+
 .schedule-grid {
   display: grid;
   grid-template-columns: 64px repeat(5, minmax(120px, 1fr));

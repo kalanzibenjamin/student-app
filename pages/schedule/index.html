@@ -34,14 +34,15 @@
         </section>
 
         <nav class="schedule-days" aria-label="Days in the displayed schedule">
-          <button type="button" data-day="0"><span>Mon</span><strong>24</strong></button>
-          <button type="button" data-day="1"><span>Tue</span><strong>25</strong></button>
-          <button type="button" data-day="2"><span>Wed</span><strong>26</strong></button>
-          <button type="button" data-day="3"><span>Thu</span><strong>27</strong></button>
-          <button type="button" data-day="4"><span>Fri</span><strong>28</strong></button>
+          <button type="button" data-day="0"><span></span><strong></strong></button>
+          <button type="button" data-day="1"><span></span><strong></strong></button>
+          <button type="button" data-day="2"><span></span><strong></strong></button>
+          <button type="button" data-day="3"><span></span><strong></strong></button>
+          <button type="button" data-day="4"><span></span><strong></strong></button>
         </nav>
 
         <section class="schedule-card" aria-label="Class timetable">
+          <p class="schedule-empty" role="status">Your timetable will appear here when schedule data is available.</p>
           <div class="schedule-grid">
             <div class="schedule-time-column" aria-hidden="true">
               <div class="schedule-time-column__heading"></div>
@@ -52,81 +53,31 @@
             </div>
 
             <div class="schedule-column" data-schedule-day="0">
-              <header><span>Monday</span><strong>24</strong></header>
-              <div class="schedule-slots">
-                <article class="schedule-class" id="active-lecture" data-schedule-event="dbs-2301-monday" style="--start: 2; --span: 2;">
-                  <span class="schedule-class__time">09:00 - 11:00</span>
-                  <strong>Database Systems</strong>
-                  <small><i class="fas fa-location-dot" aria-hidden="true"></i> ICT 2</small>
-                  <button class="schedule-checkin-button" type="button" data-schedule-checkin hidden>
-                    <i class="fas fa-location-crosshairs" aria-hidden="true"></i>
-                    <span>I’m present</span>
-                  </button>
-                </article>
-                <article class="schedule-class schedule-class--blue" style="--start: 5; --span: 2;">
-                  <span class="schedule-class__time">12:00 - 14:00</span>
-                  <strong>Operating Systems</strong>
-                  <small><i class="fas fa-location-dot" aria-hidden="true"></i> Lab 1</small>
-                </article>
-              </div>
+              <header><span></span><strong></strong></header>
+              <div class="schedule-slots"></div>
             </div>
 
             <div class="schedule-column" data-schedule-day="1">
-              <header><span>Tuesday</span><strong>25</strong></header>
-              <div class="schedule-slots">
-                <article class="schedule-class schedule-class--green" style="--start: 1; --span: 2;">
-                  <span class="schedule-class__time">08:00 - 10:00</span>
-                  <strong>Computer Networks</strong>
-                  <small><i class="fas fa-location-dot" aria-hidden="true"></i> NBlock 4</small>
-                </article>
-                <article class="schedule-class schedule-class--purple" style="--start: 6; --span: 2;">
-                  <span class="schedule-class__time">13:00 - 15:00</span>
-                  <strong>Software Engineering</strong>
-                  <small><i class="fas fa-location-dot" aria-hidden="true"></i> Room 201</small>
-                </article>
-              </div>
+              <header><span></span><strong></strong></header>
+              <div class="schedule-slots"></div>
             </div>
 
             <div class="schedule-column" data-schedule-day="2">
-              <header><span>Wednesday</span><strong>26</strong></header>
-              <div class="schedule-slots">
-                <article class="schedule-class schedule-class--purple" style="--start: 3; --span: 2;">
-                  <span class="schedule-class__time">10:00 - 12:00</span>
-                  <strong>Web Technologies</strong>
-                  <small><i class="fas fa-location-dot" aria-hidden="true"></i> Lab 3</small>
-                </article>
-                <article class="schedule-class" style="--start: 7; --span: 2;">
-                  <span class="schedule-class__time">14:00 - 16:00</span>
-                  <strong>Database Systems</strong>
-                  <small><i class="fas fa-location-dot" aria-hidden="true"></i> ICT 2</small>
-                </article>
-              </div>
+              <header><span></span><strong></strong></header>
+              <div class="schedule-slots"></div>
             </div>
 
             <div class="schedule-column" data-schedule-day="3">
-              <header><span>Thursday</span><strong>27</strong></header>
-              <div class="schedule-slots">
-                <article class="schedule-class schedule-class--blue" style="--start: 2; --span: 3;">
-                  <span class="schedule-class__time">09:00 - 12:00</span>
-                  <strong>Systems Analysis</strong>
-                  <small><i class="fas fa-location-dot" aria-hidden="true"></i> Room 304</small>
-                </article>
-              </div>
+              <header><span></span><strong></strong></header>
+              <div class="schedule-slots"></div>
             </div>
 
             <div class="schedule-column" data-schedule-day="4">
-              <header><span>Friday</span><strong>28</strong></header>
-              <div class="schedule-slots">
-                <article class="schedule-class schedule-class--green" style="--start: 4; --span: 2;">
-                  <span class="schedule-class__time">11:00 - 13:00</span>
-                  <strong>Computer Networks</strong>
-                  <small><i class="fas fa-location-dot" aria-hidden="true"></i> NBlock 2</small>
-                </article>
-              </div>
+              <header><span></span><strong></strong></header>
+              <div class="schedule-slots"></div>
             </div>
           </div>
         </section>
-        <p class="schedule-checkin-feedback" data-schedule-checkin-status role="status" aria-live="polite" hidden></p>
       </main>
     </div>
   </div>

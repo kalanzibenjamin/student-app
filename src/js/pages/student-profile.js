@@ -1,115 +1,84 @@
+import { studentApiRequest } from "../auth.js";
+
 const profilePage = document.querySelector('[data-page="student-profile"]');
 
 if (profilePage) {
-  const programmeNames = {
-    EEE: 'Bachelor of Environmental Engineering and Management',
+  const status = profilePage.querySelector("[data-profile-status]");
+  const setValues = (selector, value) => {
+    profilePage.querySelectorAll(selector).forEach((element) => {
+      element.textContent = value;
+    });
+  };
+  const displayValue = (value) => {
+    if (typeof value === "number") return String(value);
+    return typeof value === "string" && value.trim() ? value.trim() : "Not available";
   };
 
-  const classNames = {
-    PE: 'Evening',
-    PD: 'Day',
-    GV: 'Day',
-  };
-
-  function normalizeRegistrationNumber(value) {
-    return String(value || '')
-      .trim()
-      .toUpperCase()
-      .replace(/[∕／]/g, '/')
-      .replace(/\s*\/\s*/g, '/')
-      .replace(/\s+/g, '');
-  }
-
-  function parseRegistrationNumber(registrationNumber) {
-    const match = /^(\d{2})\/[A-Z0-9]+\/([A-Z0-9]+)\/(\d{5})\/([A-Z0-9]+)$/i
-      .exec(normalizeRegistrationNumber(registrationNumber));
-
-    if (!match) return null;
-
-    const [, admissionYear, programme, sequence, classCode] = match;
-    const fullYear = 2000 + Number(admissionYear);
-    const studentNumber = `${admissionYear}008${sequence}`;
-
-    return {
-      registrationNumber: normalizeRegistrationNumber(registrationNumber),
-      admissionYear,
-      year: String(fullYear),
-      programme,
-      programmeFull: programmeNames[programme] || programme,
-      classCode,
-      className: classNames[classCode] || classCode,
-      studentNumber,
-      email: `${studentNumber}@std.kyu.ac.ug`,
-    };
-  }
-
-  function getSavedProfile() {
+  async function loadProfile() {
     try {
-      return JSON.parse(localStorage.getItem('clareon-current-student') || 'null');
-    } catch {
-      return null;
+      const student = await studentApiRequest("/api/v1/student/onboarding");
+      const profile = student.profile;
+      const enrolment = student.enrolment;
+
+      if (
+        student.registered !== true ||
+        !profile ||
+        !enrolment ||
+        typeof profile.name !== "string" ||
+        typeof profile.email !== "string" ||
+        typeof profile.studentNumber !== "string" ||
+        typeof enrolment.registrationNumber !== "string"
+      ) {
+        throw new Error("The Student API returned an incomplete student profile.");
+      }
+
+      const name = profile.name.trim();
+      const email = profile.email.trim();
+      const studentNumber = profile.studentNumber.trim();
+      if (!name || !email || !studentNumber || !enrolment.registrationNumber.trim()) {
+        throw new Error("The Student API returned an incomplete student profile.");
+      }
+
+      const initials = name
+        .split(/\s+/)
+        .slice(0, 2)
+        .map((part) => part[0])
+        .join("")
+        .toUpperCase();
+      const studyMode =
+        enrolment.studyMode === "DAY"
+          ? "Day"
+          : enrolment.studyMode === "EVENING"
+            ? "Evening"
+            : "Not available";
+      const sponsorship =
+        typeof enrolment.sponsorship === "string"
+          ? enrolment.sponsorship.charAt(0).toUpperCase() +
+            enrolment.sponsorship.slice(1)
+          : "Not available";
+
+      setValues("[data-profile-avatar]", initials);
+      setValues("[data-profile-name]", name);
+      setValues("[data-profile-email]", email);
+      setValues("[data-profile-registration]", enrolment.registrationNumber.trim());
+      setValues("[data-profile-student-number]", studentNumber);
+      setValues("[data-profile-programme]", displayValue(enrolment.programName));
+      setValues("[data-profile-offering]", displayValue(enrolment.offeringCode));
+      setValues("[data-profile-campus]", displayValue(enrolment.campusName));
+      setValues("[data-profile-study-mode]", studyMode);
+      setValues("[data-profile-sponsorship]", sponsorship);
+      setValues(
+        "[data-profile-entry-year]",
+        displayValue(profile.entryYear ?? enrolment.studentEntryYear ?? enrolment.entryYear),
+      );
+    } catch (error) {
+      console.error("Unable to load the verified student profile.", error);
+      if (status) {
+        status.textContent = "Unable to load your profile. Refresh the page to try again.";
+        status.hidden = false;
+      }
     }
   }
 
-  const saved = getSavedProfile();
-  const registrationNumber = normalizeRegistrationNumber(
-    saved?.registrationNumber || '26/U/EEE/05433/PE',
-  );
-  const parsed = parseRegistrationNumber(registrationNumber);
-  const name = saved?.name || 'Student';
-  const email = saved?.email || parsed?.email || '';
-  const gender = typeof saved?.gender === 'string' && saved.gender.trim()
-    ? saved.gender.trim()
-    : 'Female';
-  const expectedSemester =
-    typeof saved?.expectedSemester === 'string' && saved.expectedSemester.trim()
-      ? saved.expectedSemester.trim()
-      : 'Semester 2';
-  const className = parsed?.className || '--';
-  const alternateClassNames = { Evening: 'Day', Day: 'Evening' };
-  const displayedClassName =
-    localStorage.getItem('clareon-alternate') === 'true'
-      ? alternateClassNames[className] || className
-      : className;
-  const initials = name
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0])
-    .join('')
-    .toUpperCase() || 'S';
-
-  profilePage.querySelectorAll('[data-profile-avatar]').forEach((element) => {
-    element.textContent = initials;
-  });
-  profilePage.querySelectorAll('[data-profile-name]').forEach((element) => {
-    element.textContent = name;
-  });
-  profilePage.querySelectorAll('[data-profile-registration]').forEach((element) => {
-    element.textContent = parsed?.registrationNumber || registrationNumber;
-  });
-  profilePage.querySelectorAll('[data-profile-student-number]').forEach((element) => {
-    element.textContent = parsed?.studentNumber || '--';
-  });
-  profilePage.querySelectorAll('[data-profile-email]').forEach((element) => {
-    element.textContent = email;
-  });
-  profilePage.querySelectorAll('[data-profile-gender]').forEach((element) => {
-    element.textContent = gender;
-  });
-  profilePage.querySelectorAll('[data-profile-expected-semester]').forEach((element) => {
-    element.textContent = expectedSemester;
-  });
-  profilePage.querySelectorAll('[data-profile-programme]').forEach((element) => {
-    element.textContent = parsed?.programme || '--';
-  });
-  profilePage.querySelectorAll('[data-profile-programme-full]').forEach((element) => {
-    element.textContent = parsed?.programmeFull || '--';
-  });
-  profilePage.querySelectorAll('[data-profile-year]').forEach((element) => {
-    element.textContent = parsed?.year || '--';
-  });
-  profilePage.querySelectorAll('[data-profile-class]').forEach((element) => {
-    element.textContent = displayedClassName;
-  });
+  loadProfile();
 }

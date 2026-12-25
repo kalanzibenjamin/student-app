@@ -22,24 +22,19 @@
         <nav class="attendance-breadcrumb" aria-label="Breadcrumb">
           <a href="/pages/attendance/">Attendance</a>
           <i class="fas fa-chevron-right" aria-hidden="true"></i>
-          <span data-detail-code>Course unit</span>
+          <span data-detail-code>Details</span>
         </nav>
 
         <section class="attendance-detail-heading">
           <div>
             <span data-detail-code class="attendance-unit__code"></span>
-            <h2 data-detail-name></h2>
+            <h2 data-detail-name>Attendance details</h2>
           </div>
-          <span class="attendance-detail-heading__rate" data-detail-rate></span>
         </section>
 
-        <section class="attendance-session-toolbar" aria-label="Session filters">
-          <button type="button" class="is-active" data-session-filter="all">All sessions</button>
-          <button type="button" data-session-filter="attended">Attended</button>
-          <button type="button" data-session-filter="missed">Missed</button>
-        </section>
-
-        <section class="attendance-sessions" data-session-list aria-live="polite"></section>
+        <p class="attendance-sessions-empty" role="status">
+          Attendance session details will appear here when records are available.
+        </p>
       </main>
     </div>
   </div>

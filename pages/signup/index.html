@@ -3,48 +3,152 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sign up | Student Portal</title>
+  <title>Create account | Student Portal</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <link rel="stylesheet" href="/src/scss/main.scss">
 </head>
 <body class="auth-page" data-page="student-signup">
-  <main class="auth-shell">
+  <main class="auth-shell auth-shell--wide">
     <header class="auth-brand">
       <img src="/src/assets/images/logo/kyu-logo.png" alt="Kyambogo University" width="220" height="220">
-      <p class="auth-brand__name">Kyambogo University</p>
-      <p class="auth-brand__sub">Clareon Student Portal</p>
+      <div class="auth-brand__copy">
+        <p class="auth-brand__name">Kyambogo University</p>
+        <p class="auth-brand__sub">ATTENDANCE MANAGEMENT SYSTEM</p>
+      </div>
     </header>
 
-    <section class="auth-card" aria-labelledby="signup-title">
-      <h1 id="signup-title">Create student account</h1>
+    <section class="auth-card auth-card--wide">
+      <div id="signup-introduction">
+        <h1 id="signup-title">CREATE YOUR STUDENT ACCOUNT</h1>
+        <p class="auth-intro">
+          Use your university student email, e.g.
+          <code class="student-email-example">2700812345@std.kyu.ac.ug</code>
+        </p>
+      </div>
 
-      <form class="auth-form" id="signup-form" data-directory-url="/data/student-directory.json" method="post" action="#" novalidate>
-        <div class="auth-field">
-          <label class="visually-hidden" for="registration-number">Registration number</label>
-          <span class="auth-field__icon" aria-hidden="true"><i class="fas fa-id-card"></i></span>
-          <input
-            id="registration-number"
-            name="registrationNumber"
-            autocomplete="off"
-            spellcheck="false"
-            placeholder="26/U/EEE/05433/PE"
-            pattern="[A-Za-z0-9]+/[A-Za-z0-9]+/[A-Za-z0-9]+/[A-Za-z0-9]+/[A-Za-z0-9]+"
-            aria-describedby="signup-message"
-            required
+      <button class="auth-submit" id="student-sign-in" type="button" disabled>
+        <i class="fas fa-right-to-bracket" aria-hidden="true"></i>
+        <span>Continue with Google</span>
+      </button>
+
+      <section id="student-password-setup" hidden aria-labelledby="password-setup-title">
+        <h2 id="password-setup-title">SET ACCOUNT PASSWORD</h2>
+        <div class="student-password-strength">
+          <div
+            class="student-password-strength__meter"
+            id="password-strength-meter"
+            role="meter"
+            aria-label="Estimated password strength"
+            aria-valuemin="0"
+            aria-valuemax="4"
+            aria-valuenow="0"
+            aria-valuetext="No password entered"
+            data-strength="empty"
           >
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <p class="student-password-strength__label" id="password-strength-label" aria-live="polite">
+            Enter a password
+          </p>
         </div>
-
-        <button class="auth-submit" type="submit">
-          <i class="fas fa-arrow-right" aria-hidden="true"></i>
-          <span>Continue</span>
+        <form class="auth-form" id="student-password-form">
+          <div class="auth-field">
+            <label class="visually-hidden" for="new-student-password">Password</label>
+            <div class="auth-password-control">
+              <i class="auth-field__icon fas fa-lock" aria-hidden="true"></i>
+              <input
+                id="new-student-password"
+                name="password"
+                type="password"
+                placeholder="Password (Use at least 8 characters)"
+                autocomplete="new-password"
+                aria-describedby="password-strength-label"
+                minlength="8"
+                maxlength="128"
+                required
+              >
+              <button
+                class="auth-field__action"
+                type="button"
+                data-password-toggle
+                aria-controls="new-student-password"
+                aria-label="Show password"
+                aria-pressed="false"
+              >
+                <i class="fas fa-eye-slash" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+          <div class="auth-field">
+            <label class="visually-hidden" for="confirm-student-password">Confirm password</label>
+            <div class="auth-password-control">
+              <i class="auth-field__icon fas fa-lock" aria-hidden="true"></i>
+              <input
+                id="confirm-student-password"
+                name="confirmPassword"
+                type="password"
+                placeholder="Confirm password"
+                autocomplete="new-password"
+                minlength="8"
+                maxlength="128"
+                required
+              >
+              <span class="student-password-match" id="password-match-indicator" role="status" aria-live="polite" hidden>
+                <i class="fas fa-times-circle" aria-hidden="true"></i>
+                <span class="visually-hidden" id="password-match-message"></span>
+              </span>
+              <button
+                class="auth-field__action"
+                type="button"
+                data-password-toggle
+                aria-controls="confirm-student-password"
+                aria-label="Show password"
+                aria-pressed="false"
+              >
+                <i class="fas fa-eye-slash" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+          <button class="auth-submit" id="set-student-password" type="submit" disabled>
+            <i class="fas fa-lock" aria-hidden="true"></i>
+            <span>Set password</span>
+          </button>
+        </form>
+        <button
+          class="student-password-reset-link"
+          id="cancel-password-reset"
+          type="button"
+          hidden
+        >
+          Cancel
         </button>
-      </form>
+      </section>
 
-      <div class="auth-status" id="signup-message" role="status" aria-live="polite"></div>
+      <section id="student-registered" hidden aria-labelledby="registered-title">
+        <h2 id="registered-title">Your student account is ready</h2>
+        <p id="registered-details"></p>
+        <a class="auth-submit" id="student-continue" href="/pages/dashboard/">
+          <i class="fas fa-arrow-right" aria-hidden="true"></i>
+          <span>Continue to the Student Portal</span>
+        </a>
+        <button
+          class="student-password-reset-link"
+          id="reset-student-password"
+          type="button"
+          hidden
+        >
+          Forgot your student password? Reset it
+        </button>
+      </section>
+
+      <div class="auth-status" id="signup-message" role="status" aria-live="polite" hidden></div>
     </section>
 
     <nav class="auth-links" aria-label="Account actions">
-      <a href="/">Back to sign in?</a>
+      <a href="/">Already have an account? Sign in</a>
     </nav>
 
     <p class="auth-copyright">&copy; 2026 Clareon. All rights reserved.</p>

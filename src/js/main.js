@@ -23,23 +23,18 @@ import './components/cards.js';
 import './components/filters.js';
 import './components/dropdowns.js';
 import './pages/student-notifications.js';
-import './pages/student-events.js';
-import './pages/student-reports.js';
 import './pages/student-profile.js';
 import './pages/student-settings.js';
 import './pages/student-help.js';
-import './pages/student-assistant.js';
 
 // 3. PAGE-SPECIFIC (Load based on page)
 // ========================================
 import './pages/student-signup.js';
 import './pages/student-login.js';
+import './pages/student-enrollment-confirmation.js';
 import './pages/student-schedule.js';
 import './pages/student-attendance.js';
-import './pages/student-attendance-session.js';
 import './pages/student-attendance-detail.js';
-import './pages/student-materials.js';
-import './pages/student-assignments.js';
 
 // 4. INITIALIZATION LOG
 // ========================================

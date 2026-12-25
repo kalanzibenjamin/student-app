@@ -1,8 +1,16 @@
 import "./shared/i18n.js";
+import {
+  initializeStudentAuth,
+  signOutStudent,
+  studentApiRequest,
+} from "./auth.js";
+import { storeStudentProfile } from "./utils/student-profile.js";
 
 const navigationContainer = document.querySelector("[data-student-navigation]");
 
-if (navigationContainer) {
+function initializeStudentNavigation() {
+  if (!navigationContainer) return;
+
   const savedStudent = (() => {
     try {
       return JSON.parse(localStorage.getItem("clareon-current-student") || "null");
@@ -149,9 +157,15 @@ if (navigationContainer) {
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && !dropdown.hidden) closeAccountMenu(true);
     });
-    signOutButton.addEventListener("click", () => {
-      localStorage.removeItem("clareon-current-student");
-      window.location.href = "/";
+    signOutButton.addEventListener("click", async () => {
+      signOutButton.disabled = true;
+      try {
+        await signOutStudent(`${window.location.origin}/`);
+      } catch (error) {
+        console.error("Unable to sign out of the Student Portal.", error);
+        window.alert("Sign-out could not be completed. Please try again.");
+        signOutButton.disabled = false;
+      }
     });
   }
 
@@ -250,6 +264,65 @@ if (navigationContainer) {
   });
   updateNavigationToggle();
 }
+
+async function initializeStudentPortal() {
+  const isProtectedPage = document.body.classList.contains("student-portal-page");
+
+  if (isProtectedPage) {
+    try {
+      const { authenticated } = await initializeStudentAuth();
+      if (!authenticated) {
+        window.location.replace("/");
+        return;
+      }
+
+      const student = await studentApiRequest("/api/v1/student/onboarding");
+      if (student.registered === false) {
+        window.location.replace("/pages/signup/");
+        return;
+      }
+      if (student.registered !== true) {
+        throw new Error("The Student API returned an unexpected account status.");
+      }
+
+      const profile = student.profile;
+      const registrationNumber = student.enrolment?.registrationNumber;
+      if (
+        !profile ||
+        typeof profile.name !== "string" ||
+        typeof profile.email !== "string" ||
+        typeof profile.studentNumber !== "string" ||
+        typeof registrationNumber !== "string"
+      ) {
+        throw new Error("The Student API returned an incomplete student profile.");
+      }
+      if (
+        !profile.name.trim() ||
+        !profile.email.trim() ||
+        !profile.studentNumber.trim() ||
+        !registrationNumber.trim()
+      ) {
+        throw new Error("The Student API returned an incomplete student profile.");
+      }
+
+      storeStudentProfile({
+        name: profile.name,
+        email: profile.email,
+        studentNumber: profile.studentNumber,
+        registrationNumber,
+      });
+      document.body.classList.add("student-auth-ready");
+    } catch (error) {
+      console.error("Unable to verify access to the Student Portal page.", error);
+      window.location.replace("/?authError=1");
+      return;
+    }
+  }
+
+  initializeStudentNavigation();
+}
+
+initializeStudentPortal();
 
 if (import.meta.env.PROD && "serviceWorker" in navigator && window.isSecureContext) {
   window.addEventListener("load", () => {

@@ -11,43 +11,72 @@
   <main class="auth-shell">
     <header class="auth-brand">
       <img src="/src/assets/images/logo/kyu-logo.png" alt="Kyambogo University" width="220" height="220">
-      <p class="auth-brand__name">Kyambogo University</p>
-      <p class="auth-brand__sub">Clareon Student Portal</p>
+      <div class="auth-brand__copy">
+        <p class="auth-brand__name">Kyambogo University</p>
+        <p class="auth-brand__sub">ATTENDANCE MANAGEMENT SYSTEM</p>
+      </div>
     </header>
 
     <section class="auth-card" aria-labelledby="sign-in-title">
-      <h1 id="sign-in-title">Login to your account</h1>
+      <p class="auth-status" id="login-status" role="status" aria-live="polite" hidden></p>
+      <h1 id="sign-in-title">LOGIN TO YOUR ACCOUNT</h1>
 
-      <form class="auth-form" method="post" action="/login">
+      <form class="auth-form" id="student-password-form">
         <div class="auth-field">
-          <label class="visually-hidden" for="login-email">Student number or registration number</label>
-          <span class="auth-field__icon" aria-hidden="true"><i class="fas fa-user"></i></span>
-          <input id="login-email" name="identity" autocomplete="username" placeholder="Student Number" required>
+          <label class="visually-hidden" for="student-number-input">Student number</label>
+          <i class="auth-field__icon fas fa-id-card" aria-hidden="true"></i>
+          <input
+            id="student-number-input"
+            name="studentNumber"
+            type="text"
+            placeholder="2700812345"
+            inputmode="numeric"
+            pattern="[0-9]{10}"
+            maxlength="10"
+            autocomplete="username"
+            required
+          >
         </div>
-
         <div class="auth-field">
-          <label class="visually-hidden" for="login-password">Password</label>
-          <span class="auth-field__icon" aria-hidden="true"><i class="fas fa-lock"></i></span>
-          <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Password" required>
-          <button class="auth-field__action" type="button" data-password-toggle aria-controls="login-password" aria-label="Show password" aria-pressed="false">
-            <i class="fas fa-eye-slash" aria-hidden="true"></i>
-          </button>
+          <label class="visually-hidden" for="student-password-input">Password</label>
+          <div class="auth-password-control">
+            <i class="auth-field__icon fas fa-lock" aria-hidden="true"></i>
+            <input
+              id="student-password-input"
+              name="password"
+              type="password"
+              placeholder="Password"
+              autocomplete="current-password"
+              maxlength="128"
+              required
+            >
+            <button
+              class="auth-password-toggle"
+              type="button"
+              data-password-toggle
+              aria-controls="student-password-input"
+              aria-label="Show password"
+              aria-pressed="false"
+            >
+              <i class="fas fa-eye-slash" aria-hidden="true"></i>
+            </button>
+          </div>
         </div>
-
         <button class="auth-submit" type="submit" disabled aria-describedby="login-status">
-          <i class="fas fa-sign-in-alt" aria-hidden="true"></i>
+          <i class="fas fa-right-to-bracket" aria-hidden="true"></i>
           <span>Sign in</span>
         </button>
       </form>
 
-      <p class="auth-status visually-hidden" id="login-status" role="status">
-        Sign-in is unavailable until authentication is connected.
-      </p>
+      <div class="auth-divider" role="separator">Or</div>
+      <button class="auth-submit auth-submit--secondary" id="student-login" type="button" disabled aria-describedby="login-status">
+        <i class="fab fa-google" aria-hidden="true"></i>
+        <span>Continue with Google</span>
+      </button>
     </section>
 
-    <nav class="auth-links" aria-label="Account assistance and registration">
-      <a href="/forgot-password/">Forgot password?</a>
-      <a href="/pages/signup/">Sign up?</a>
+    <nav class="auth-links" aria-label="Account registration">
+      <a href="/pages/signup/">New student or need to set up a password? Start here</a>
     </nav>
 
     <p class="auth-copyright">&copy; 2026 Clareon. All rights reserved.</p>

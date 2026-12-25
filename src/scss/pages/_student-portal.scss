@@ -1,3 +1,7 @@
+body.student-portal-page:not(.student-auth-ready) {
+  visibility: hidden;
+}
+
 .student-layout {
   --portal-bg: #0c1422;
   --portal-surface: #131f31;
@@ -760,6 +764,10 @@ body.student-account-open .student-topbar {
   width: min(100% - 2rem, 760px);
 }
 
+.auth-page [hidden] {
+  display: none !important;
+}
+
 .auth-brand {
   display: flex;
   flex-direction: column;
@@ -810,7 +818,8 @@ body.student-account-open .student-topbar {
   padding: clamp(1.25rem, 4vw, 2.25rem);
 }
 
-.auth-card h1 {
+.auth-card h1,
+.auth-card h2 {
   margin: 0 0 1.1rem;
   font-size: 0.78rem;
   line-height: 1.2;
@@ -865,7 +874,8 @@ body.student-account-open .student-topbar {
   font-weight: 650;
 }
 
-.auth-field input {
+.auth-field input,
+.auth-field select {
   @extend .glass;
   width: 100%;
   height: 2.55rem;
@@ -884,6 +894,11 @@ body.student-account-open .student-topbar {
     box-shadow 0.3s ease,
     background 0.3s ease,
     color 0.3s ease;
+}
+
+.auth-field select {
+  appearance: none;
+  padding: 0 0.75rem;
 }
 
 .auth-field input::placeholder {
@@ -931,10 +946,277 @@ body.student-account-open .student-topbar {
   outline-offset: 2px;
 }
 
-.auth-field input:focus {
+.auth-field input:focus,
+.auth-field select:focus {
   border-color: rgba(79, 158, 255, 0.75);
   box-shadow: 0 0 0 3px rgba(79, 158, 255, 0.12);
   background: var(--auth-input-focus-bg, rgba(255, 255, 255, 0.09));
+}
+
+.student-onboarding-profile {
+  display: grid;
+  gap: 0.55rem;
+  margin: 1rem 0 1.25rem;
+}
+
+.student-onboarding-profile > div {
+  display: grid;
+  grid-template-columns: minmax(7rem, 0.5fr) minmax(0, 1fr);
+  gap: 0.75rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--glass-border);
+  font-size: 0.78rem;
+}
+
+.student-onboarding-profile dt {
+  color: var(--portal-muted);
+}
+
+.student-onboarding-profile dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-weight: 650;
+}
+
+.student-offering-picker {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.student-offering-picker h2 {
+  margin: 0;
+  text-align: left;
+}
+
+.student-offering-picker__hint {
+  margin: 0;
+  color: var(--portal-muted);
+  font-size: 0.76rem;
+  line-height: 1.45;
+}
+
+.student-offering-picker #offering-search {
+  width: 100%;
+  padding: 0 0.75rem;
+}
+
+.student-offering-code-field {
+  position: relative;
+}
+
+.student-offering-suggestions {
+  position: absolute;
+  z-index: 20;
+  inset: calc(100% + 0.35rem) 0 auto;
+  max-height: 18rem;
+  overflow-y: auto;
+  border: 1px solid var(--portal-border, var(--glass-border));
+  border-radius: 0.75rem;
+  background: var(--menu-bg, #151d2b);
+  box-shadow: var(--menu-shadow, 0 16px 36px rgba(0, 0, 0, 0.35));
+  backdrop-filter: blur(1rem) saturate(160%);
+  -webkit-backdrop-filter: blur(1rem) saturate(160%);
+}
+
+.student-offering-suggestions__list {
+  display: grid;
+}
+
+.student-offering-suggestion {
+  display: grid;
+  width: 100%;
+  gap: 0.2rem;
+  padding: 0.7rem 0.8rem;
+  border: 0;
+  border-bottom: 1px solid var(--portal-border, var(--glass-border));
+  color: var(--portal-text, var(--text-primary));
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.student-offering-suggestion:last-child {
+  border-bottom: 0;
+}
+
+.student-offering-suggestion:hover,
+.student-offering-suggestion[aria-selected="true"],
+.student-offering-suggestion:focus-visible {
+  color: var(--portal-text, var(--text-primary));
+  background: var(--bg-active, rgba(79, 158, 255, 0.16));
+  outline: none;
+}
+
+.student-offering-suggestion__name {
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+
+.student-offering-suggestion__details {
+  color: var(--portal-muted, var(--text-secondary));
+  font-size: 0.72rem;
+}
+
+.student-offering-suggestion__mode {
+  justify-self: start;
+  padding: 0.12rem 0.45rem;
+  border-radius: 999px;
+  background: rgba(101, 168, 255, 0.14);
+  color: var(--portal-accent, #65a8ff);
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.student-offering-suggestions__empty {
+  margin: 0;
+  padding: 0.8rem;
+  color: var(--portal-muted, var(--text-secondary));
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+.student-sponsorship-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.student-sponsorship-options legend {
+  grid-column: 1 / -1;
+  margin-bottom: 0.1rem;
+  color: var(--portal-text);
+  font-size: 0.76rem;
+  font-weight: 650;
+}
+
+.student-sponsorship-option {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 0.85rem;
+  border: 1px solid var(--portal-border);
+  border-radius: 0.8rem;
+  background: var(--glass-bg);
+  cursor: pointer;
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.student-sponsorship-option:hover,
+.student-sponsorship-option:has(input:checked) {
+  border-color: color-mix(in srgb, var(--portal-accent) 55%, var(--portal-border));
+  background: color-mix(in srgb, var(--portal-accent) 8%, var(--glass-bg));
+}
+
+.student-sponsorship-option:has(input:checked) {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--portal-accent) 28%, transparent);
+}
+
+.student-sponsorship-option:focus-within {
+  outline: 2px solid color-mix(in srgb, var(--portal-accent) 65%, transparent);
+  outline-offset: 2px;
+}
+
+.student-sponsorship-option input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.student-sponsorship-option__icon {
+  display: grid;
+  width: 2.4rem;
+  height: 2.4rem;
+  place-items: center;
+  border-radius: 0.7rem;
+  color: var(--portal-accent);
+  background: color-mix(in srgb, var(--portal-accent) 12%, var(--glass-bg));
+}
+
+.student-sponsorship-option__copy {
+  display: grid;
+  min-width: 0;
+}
+
+.student-sponsorship-option__copy strong {
+  color: var(--portal-text);
+  font-size: 0.78rem;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 420px) {
+  .student-sponsorship-options {
+    grid-template-columns: 1fr;
+  }
+}
+
+.student-offering-selected {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.8rem;
+  border: 1px solid var(--portal-accent);
+  border-radius: 0.6rem;
+  background: rgba(79, 158, 255, 0.1);
+}
+
+.student-offering-selected > div {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.student-offering-selected strong {
+  overflow-wrap: anywhere;
+  font-size: 0.84rem;
+}
+
+.student-offering-selected span {
+  color: var(--portal-muted);
+  font-size: 0.74rem;
+}
+
+.student-offering-edit {
+  flex: 0 0 auto;
+  padding: 0.4rem 0.65rem;
+  border: 1px solid var(--glass-border);
+  border-radius: 0.45rem;
+  color: var(--portal-text);
+  background: var(--glass-bg);
+  cursor: pointer;
+}
+
+.student-offering-edit:focus-visible {
+  outline: 2px solid var(--portal-accent);
+  outline-offset: 2px;
+}
+
+.student-registration-preview {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0.8rem;
+  border: 1px solid var(--glass-border);
+  border-radius: 0.55rem;
+  font-size: 0.75rem;
+}
+
+.student-registration-preview span {
+  color: var(--portal-muted);
+}
+
+.student-registration-preview output {
+  overflow-wrap: anywhere;
+  font-weight: 750;
+  letter-spacing: 0.04em;
 }
 
 .auth-submit {
@@ -1052,6 +1334,386 @@ body.student-account-open .student-topbar {
   flex: 1;
   height: 1px;
   background: var(--auth-border);
+}
+
+body.auth-page[data-page="student-login"] .auth-shell {
+  width: min(100% - 2rem, 430px);
+  min-height: 100svh;
+  padding: 2rem 0 max(1rem, env(safe-area-inset-bottom));
+}
+
+body.auth-page[data-page="student-login"] .auth-brand {
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-bottom: 1.25rem;
+  text-align: center;
+}
+
+body.auth-page[data-page="student-login"] .auth-brand img {
+  flex: 0 0 auto;
+  width: 5rem;
+  height: 5rem;
+  margin: 0;
+}
+
+body.auth-page[data-page="student-login"] .auth-brand__copy {
+  display: grid;
+  gap: 0.2rem;
+  justify-items: center;
+}
+
+body.auth-page[data-page="student-login"] .auth-brand__name,
+body.auth-page[data-page="student-login"] .auth-brand__sub {
+  margin: 0;
+}
+
+body.auth-page[data-page="student-login"] .auth-brand__name {
+  font-size: 0.95rem;
+}
+
+body.auth-page[data-page="student-login"] .auth-card {
+  padding: 1.5rem;
+}
+
+body.auth-page[data-page="student-login"] .auth-card h1 {
+  margin-bottom: 1.1rem;
+  font-size: 1.05rem;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+body.auth-page[data-page="student-login"] .auth-form {
+  gap: 1rem;
+}
+
+body.auth-page[data-page="student-login"] .auth-field label {
+  display: block;
+  margin-bottom: 0.45rem;
+  font-size: 0.88rem;
+}
+
+body.auth-page[data-page="student-login"] .auth-field input {
+  height: 3rem;
+  padding: 0 0.9rem 0 2.5rem;
+  border-radius: 0.6rem;
+  font-size: 1rem;
+}
+
+body.auth-page[data-page="student-login"] .auth-password-control {
+  position: relative;
+}
+
+body.auth-page[data-page="student-login"] #student-password-input {
+  padding-right: 3.5rem;
+}
+
+body.auth-page[data-page="student-login"] .auth-password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 0.4rem;
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  transform: translateY(-50%);
+  place-items: center;
+  border: 0;
+  border-radius: 0.5rem;
+  color: var(--portal-muted);
+  background: transparent;
+  cursor: pointer;
+}
+
+body.auth-page[data-page="student-login"] .auth-password-toggle:hover {
+  color: var(--portal-accent);
+  background: var(--bg-hover);
+}
+
+body.auth-page[data-page="student-login"] .auth-password-toggle:focus-visible {
+  outline: 2px solid var(--portal-accent);
+  outline-offset: 2px;
+}
+
+body.auth-page[data-page="student-login"] .auth-submit {
+  min-height: 3rem;
+  margin-top: 0.2rem;
+  border-radius: 0.6rem;
+  font-size: 0.95rem;
+  text-transform: none;
+}
+
+body.auth-page[data-page="student-login"] .auth-divider {
+  margin: 1.2rem 0 0.8rem;
+  font-size: 0.75rem;
+}
+
+body.auth-page[data-page="student-login"] .auth-submit--secondary {
+  color: var(--portal-text);
+  background: var(--auth-card-bg);
+  border-color: var(--auth-card-border);
+}
+
+body.auth-page[data-page="student-login"] .auth-submit--secondary:not(:disabled):hover {
+  color: var(--portal-text);
+  background: var(--bg-hover);
+  border-color: var(--portal-accent);
+}
+
+body.auth-page[data-page="student-login"] .auth-links {
+  margin-top: 1rem;
+  line-height: 1.5;
+}
+
+body.auth-page[data-page="student-login"] .auth-copyright {
+  position: static;
+  width: auto;
+  max-width: 100%;
+  margin: auto 0 0;
+  transform: none;
+}
+
+body.auth-page[data-page="student-signup"] .auth-shell--wide {
+  width: min(100% - 2rem, 440px);
+}
+
+body.auth-page[data-page="student-signup"] .auth-brand {
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+body.auth-page[data-page="student-signup"] .auth-brand img {
+  width: 5rem;
+  height: 5rem;
+  margin: 0;
+}
+
+body.auth-page[data-page="student-signup"] .auth-brand__copy {
+  display: grid;
+  gap: 0.2rem;
+  justify-items: center;
+}
+
+body.auth-page[data-page="student-signup"] .auth-brand__name,
+body.auth-page[data-page="student-signup"] .auth-brand__sub {
+  margin: 0;
+}
+
+body.auth-page[data-page="student-signup"] .auth-card h1 {
+  margin-bottom: 0.5rem;
+  font-size: 1.2rem;
+  line-height: 1.25;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+body.auth-page[data-page="student-signup"] .auth-card h2 {
+  font-size: 1rem;
+  line-height: 1.3;
+  text-align: center;
+}
+
+body.auth-page[data-page="student-signup"] .auth-intro {
+  margin: 0 0 1.25rem;
+  color: var(--portal-muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+body.auth-page[data-page="student-signup"] #student-password-setup > p {
+  margin: 0 0 0.65rem;
+  color: var(--portal-muted);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+body.auth-page[data-page="student-signup"] .student-password-strength {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  margin: -0.35rem 0 0.75rem;
+}
+
+body.auth-page[data-page="student-signup"] .student-password-strength__meter {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.25rem;
+}
+
+body.auth-page[data-page="student-signup"] .student-password-strength__meter span {
+  height: 0.3rem;
+  border-radius: 99px;
+  background: var(--auth-border);
+  transition: background 0.18s ease;
+}
+
+body.auth-page[data-page="student-signup"] .student-password-strength__meter[data-strength="weak"] span:first-child {
+  background: #dc2626;
+}
+
+body.auth-page[data-page="student-signup"] .student-password-strength__meter[data-strength="fair"] span:nth-child(-n + 2) {
+  background: #f59e0b;
+}
+
+body.auth-page[data-page="student-signup"] .student-password-strength__meter[data-strength="good"] span:nth-child(-n + 3) {
+  background: #65a30d;
+}
+
+body.auth-page[data-page="student-signup"] .student-password-strength__meter[data-strength="strong"] span {
+  background: #16a34a;
+}
+
+body.auth-page[data-page="student-signup"] .student-password-strength__label {
+  margin: 0;
+  color: var(--portal-muted);
+  font-size: 0.75rem;
+  text-align: right;
+  white-space: nowrap;
+}
+
+body.auth-page[data-page="student-signup"] .student-password-reset-link {
+  display: block;
+  margin: 0.9rem auto 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--portal-muted);
+  font: inherit;
+  font-size: 0.8rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+body.auth-page[data-page="student-signup"] .auth-password-control {
+  position: relative;
+}
+
+body.auth-page[data-page="student-signup"] #student-password-setup .auth-field input {
+  height: 3rem;
+  padding: 0 3.5rem 0 2.5rem;
+  border-radius: 0.6rem;
+  font-size: 1rem;
+}
+
+body.auth-page[data-page="student-signup"] #new-student-password::placeholder {
+  font-size: 0.78rem;
+}
+
+body.auth-page[data-page="student-signup"] #confirm-student-password {
+  padding-right: 5.5rem;
+}
+
+body.auth-page[data-page="student-signup"] .student-password-match {
+  position: absolute;
+  top: 50%;
+  right: 3rem;
+  display: grid;
+  width: 1.5rem;
+  height: 1.5rem;
+  transform: translateY(-50%);
+  place-items: center;
+  font-size: 0.95rem;
+}
+
+body.auth-page[data-page="student-signup"] .student-password-match[data-state="match"] {
+  color: #16a34a;
+}
+
+body.auth-page[data-page="student-signup"] .student-password-match[data-state="mismatch"] {
+  color: #dc2626;
+}
+
+body.auth-page[data-page="student-signup"] .student-email-example {
+  display: inline-block;
+  margin: 0.2rem 0.1rem;
+  padding: 0.15rem 0.45rem;
+  border: 1px solid var(--auth-card-border);
+  border-radius: 0.35rem;
+  color: var(--portal-accent);
+  background: var(--auth-input-bg);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.82em;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+body.auth-page[data-page="student-signup"] .auth-copyright {
+  position: static;
+  width: auto;
+  max-width: 100%;
+  margin: auto 0 0;
+  transform: none;
+}
+
+@media (max-height: 700px) {
+  body.auth-page[data-page="student-login"] .auth-shell {
+    padding: 1rem 0 max(0.6rem, env(safe-area-inset-bottom));
+  }
+
+  body.auth-page[data-page="student-login"] .auth-brand {
+    margin-bottom: 0.8rem;
+  }
+
+  body.auth-page[data-page="student-login"] .auth-brand img {
+    width: 3rem;
+    height: 3rem;
+  }
+
+  body.auth-page[data-page="student-login"] .auth-card {
+    padding: 1rem;
+  }
+
+  body.auth-page[data-page="student-login"] .auth-form {
+    gap: 0.75rem;
+  }
+
+  body.auth-page[data-page="student-login"] .auth-field label {
+    margin-bottom: 0.3rem;
+  }
+
+  body.auth-page[data-page="student-login"] .auth-field input,
+  body.auth-page[data-page="student-login"] .auth-submit {
+    min-height: 2.75rem;
+  }
+
+  body.auth-page[data-page="student-login"] .auth-field input {
+    height: 2.75rem;
+  }
+
+  body.auth-page[data-page="student-login"] .auth-divider {
+    margin: 0.8rem 0 0.6rem;
+  }
+
+  body.auth-page[data-page="student-login"] .auth-links {
+    margin-top: 0.65rem;
+  }
+
+  body.auth-page[data-page="student-login"] .auth-copyright {
+    margin-top: auto;
+  }
+
+  body.auth-page[data-page="student-signup"] .auth-brand {
+    margin-bottom: 0.8rem;
+  }
+
+  body.auth-page[data-page="student-signup"] .auth-brand img {
+    width: 3rem;
+    height: 3rem;
+  }
+
+  body.auth-page[data-page="student-signup"] .auth-card {
+    padding: 1rem;
+  }
+
+  body.auth-page[data-page="student-signup"] .auth-copyright {
+    margin-top: auto;
+  }
 }
 
 .auth-registration {
