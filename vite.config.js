@@ -140,7 +140,14 @@ const input = Object.fromEntries(
 export default defineConfig({
   root,
   base: "./",
-  server: { host: "127.0.0.1", port: 5175, strictPort: true },
+  server: {
+    host: "127.0.0.1",
+    port: 5175,
+    strictPort: true,
+    proxy: {
+      "/api": { target: "http://127.0.0.1:3101", changeOrigin: true },
+    },
+  },
   publicDir: resolve(root, "src/assets"),
   plugins: [studentAppPwa()],
   build: {

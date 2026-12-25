@@ -32,7 +32,7 @@ npm ci
 npm run dev
 ```
 
-The development server runs at `http://127.0.0.1:5175`.
+The development server runs at `http://127.0.0.1:5175` and proxies `/api` to the standalone Student BFF at `http://127.0.0.1:3101`. Start the BFF from [`../../student-bff/`](../../student-bff/) in a separate terminal. The BFF currently exposes health only; feature routes remain unavailable until their API contracts and authorization are implemented. Production builds can set the GitHub repository variable `STUDENT_BFF_BASE_URL` to the public BFF origin plus `/api`.
 
 ## Production build
 
