@@ -1,4 +1,5 @@
 import { getTheme, setTheme } from '../components/theme.js';
+import { studentApiRequest } from '../auth.js';
 
 const settingsPage = document.querySelector('[data-page="student-settings"]');
 
@@ -8,6 +9,9 @@ if (settingsPage) {
   const attendanceNotifications = settingsPage.querySelector('[data-setting-attendance-notifications]');
   const assignmentReminders = settingsPage.querySelector('[data-setting-assignment-reminders]');
   const alternateToggle = settingsPage.querySelector('[data-setting-alternate]');
+  const alternationSettings = settingsPage.querySelector('[data-alternation-settings]');
+  const alternationStatus = settingsPage.querySelector('[data-alternation-status]');
+  let alternationView = null;
   const locationToggle = settingsPage.querySelector('[data-location-toggle]');
 
   function updateThemeChoices() {
@@ -55,10 +59,79 @@ if (settingsPage) {
     );
   });
 
-  alternateToggle.checked = localStorage.getItem('clareon-alternate') === 'true';
-  alternateToggle.addEventListener('change', () => {
-    localStorage.setItem('clareon-alternate', String(alternateToggle.checked));
+  function renderAlternation(view) {
+    if (
+      !view ||
+      typeof view.eligible !== 'boolean' ||
+      typeof view.canChange !== 'boolean' ||
+      !Number.isInteger(view.remainingChanges) ||
+      !Number.isInteger(view.maxChanges)
+    ) {
+      throw new Error('The Academic API returned an invalid session alternation response.');
+    }
+
+    if (!view.eligible) {
+      alternationSettings.hidden = true;
+      return;
+    }
+    if (
+      !['Day', 'Evening'].includes(view.homeSession) ||
+      !['Day', 'Evening'].includes(view.currentSession)
+    ) {
+      throw new Error('The Academic API returned an invalid session alternation response.');
+    }
+
+    alternationView = view;
+    alternationSettings.hidden = false;
+    alternateToggle.checked = view.currentSession !== view.homeSession;
+    alternateToggle.disabled = !view.canChange;
+    const targetSession = view.homeSession === 'Day' ? 'Evening' : 'Day';
+    alternateToggle.setAttribute('aria-label', `Switch to ${targetSession} sessions`);
+    alternationStatus.textContent = view.canChange
+      ? `${view.currentSession} session selected. ${view.remainingChanges} of ${view.maxChanges} changes remaining this semester.`
+      : `Session changes are paused. You are currently in the ${view.currentSession} cohort.`;
+  }
+
+  async function loadAlternation() {
+    try {
+      const view = await studentApiRequest('/api/v1/student/alternation');
+      renderAlternation(view);
+    } catch (error) {
+      alternationSettings.hidden = false;
+      alternateToggle.disabled = true;
+      alternationStatus.textContent =
+        error instanceof Error ? error.message : 'Unable to check session alternation.';
+      alternationStatus.dataset.state = 'error';
+      console.error('Unable to load student session alternation.', error);
+    }
+  }
+
+  alternateToggle.addEventListener('change', async () => {
+    const previousValue = !alternateToggle.checked;
+    alternateToggle.disabled = true;
+    alternationStatus.textContent = 'Updating your study session…';
+    const homeSession = alternationView.homeSession;
+    const targetSession = alternateToggle.checked
+      ? homeSession === 'Day' ? 'Evening' : 'Day'
+      : homeSession;
+    try {
+      const view = await studentApiRequest('/api/v1/student/alternation', {
+        method: 'POST',
+        body: { targetSession },
+      });
+      alternationStatus.dataset.state = '';
+      renderAlternation(view);
+    } catch (error) {
+      alternateToggle.checked = previousValue;
+      alternateToggle.disabled = !alternationView?.canChange;
+      alternationStatus.textContent =
+        error instanceof Error ? error.message : 'Unable to update your study session.';
+      alternationStatus.dataset.state = 'error';
+      console.error('Unable to change student session alternation.', error);
+    }
   });
+
+  void loadAlternation();
 
   async function requestLocation() {
     if (!navigator.geolocation) {

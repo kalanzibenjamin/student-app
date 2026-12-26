@@ -282,6 +282,383 @@
   font-weight: 750;
 }
 
+.profile-section__heading > span[data-profile-alternation-badge] {
+  padding: 0.35rem 0.65rem;
+  border: 1px solid var(--portal-border);
+  border-radius: 999px;
+  color: var(--portal-muted);
+  background: var(--portal-surface-raised);
+}
+
+.profile-section__heading > span[data-profile-alternation-badge][data-state="alternate"] {
+  border-color: color-mix(in srgb, var(--portal-accent) 38%, var(--portal-border));
+  color: var(--portal-accent);
+  background: color-mix(in srgb, var(--portal-accent) 10%, transparent);
+}
+
+.profile-session-change {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.9rem;
+  border: 1px solid var(--portal-border);
+  border-radius: 0.85rem;
+  background: var(--glass-bg);
+}
+
+.profile-session-change__icon {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: 0 0 2.75rem;
+  place-items: center;
+  border-radius: 0.75rem;
+  color: #fff;
+  background: linear-gradient(135deg, #397fd7, #7654ca);
+}
+
+.profile-session-change strong,
+.profile-session-change p {
+  display: block;
+  margin: 0;
+}
+
+.profile-session-change strong {
+  color: var(--portal-text);
+  font-size: 0.88rem;
+}
+
+.profile-session-change p {
+  margin-top: 0.2rem;
+  color: var(--portal-muted);
+  font-size: 0.72rem;
+}
+
+.profile-phone {
+  display: grid;
+  gap: 1rem;
+}
+
+.profile-phone [hidden] {
+  display: none !important;
+}
+
+.profile-phone__heading,
+.profile-phone__identity {
+  display: flex;
+  align-items: center;
+}
+
+.profile-phone__heading {
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.profile-phone__identity {
+  min-width: 0;
+  gap: 0.8rem;
+}
+
+.profile-phone__icon,
+.profile-phone__verified-icon,
+.profile-phone-code__icon {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+}
+
+.profile-phone__icon {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid rgba(37, 211, 102, 0.24);
+  border-radius: 0.8rem;
+  color: #168b51;
+  background: rgba(37, 211, 102, 0.08);
+  font-size: 1.25rem;
+}
+
+.profile-phone__identity p,
+.profile-phone__identity h2,
+.profile-phone__identity small {
+  display: block;
+  margin: 0;
+}
+
+.profile-phone__identity p {
+  margin-bottom: 0.12rem;
+  color: var(--portal-accent);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.profile-phone__identity h2 {
+  color: var(--portal-text);
+  font-size: 1rem;
+}
+
+.profile-phone__identity small {
+  margin-top: 0.2rem;
+  color: var(--portal-muted);
+  font-size: 0.7rem;
+}
+
+.profile-phone-status {
+  flex: 0 0 auto;
+  padding: 0.35rem 0.65rem;
+  border: 1px solid var(--portal-border);
+  border-radius: 999px;
+  color: var(--portal-muted);
+  background: var(--portal-surface-raised);
+  font-size: 0.68rem;
+  font-weight: 750;
+}
+
+.profile-phone-status[data-state="verified"] {
+  border-color: color-mix(in srgb, var(--portal-success) 38%, var(--portal-border));
+  color: var(--portal-success);
+  background: color-mix(in srgb, var(--portal-success) 10%, transparent);
+}
+
+.profile-phone-status[data-state="pending"] {
+  border-color: color-mix(in srgb, var(--portal-accent) 38%, var(--portal-border));
+  color: var(--portal-accent);
+  background: color-mix(in srgb, var(--portal-accent) 10%, transparent);
+}
+
+.profile-phone-message {
+  margin: 0;
+  color: var(--portal-muted);
+  font-size: 0.75rem;
+  line-height: 1.55;
+}
+
+.profile-phone__verified {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.8rem;
+  border: 1px solid color-mix(in srgb, var(--portal-success) 28%, var(--portal-border));
+  border-radius: 0.85rem;
+  background: color-mix(in srgb, var(--portal-success) 5%, var(--glass-bg));
+}
+
+.profile-phone__verified-icon {
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 0.7rem;
+  color: var(--portal-success);
+  background: color-mix(in srgb, var(--portal-success) 11%, transparent);
+}
+
+.profile-phone__verified-copy {
+  display: grid;
+  min-width: 0;
+  gap: 0.1rem;
+}
+
+.profile-phone__verified-copy small {
+  color: var(--portal-muted);
+  font-size: 0.65rem;
+}
+
+.profile-phone__verified-copy strong {
+  overflow-wrap: anywhere;
+  color: var(--portal-text);
+  font-size: 0.84rem;
+}
+
+.profile-phone__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.45rem;
+}
+
+.profile-phone__change,
+.profile-phone__disconnect {
+  display: inline-flex;
+  min-height: 2.35rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--portal-border);
+  border-radius: 0.65rem;
+  color: var(--portal-text);
+  background: var(--glass-bg);
+  font: inherit;
+  font-size: 0.68rem;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.profile-phone__change:hover {
+  border-color: var(--portal-accent);
+  color: var(--portal-accent);
+}
+
+.profile-phone__disconnect {
+  border-color: color-mix(in srgb, #b42318 28%, var(--portal-border));
+  color: #b42318;
+  background: transparent;
+}
+
+.profile-phone__disconnect:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.profile-phone-form {
+  display: grid;
+  gap: 0.5rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--portal-border);
+}
+
+.profile-phone-form > label {
+  color: var(--portal-text);
+  font-size: 0.72rem;
+  font-weight: 750;
+}
+
+.profile-phone-form__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.profile-phone-form__controls input {
+  min-width: min(100%, 16rem);
+  min-height: 2.7rem;
+  flex: 1 1 16rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--portal-border);
+  border-radius: 0.7rem;
+  color: var(--portal-text);
+  background: var(--glass-bg);
+  font: inherit;
+  font-size: 0.8rem;
+}
+
+.profile-phone-form__controls input:focus-visible,
+.profile-phone-form__button:focus-visible,
+.profile-phone__change:focus-visible,
+.profile-phone__disconnect:focus-visible,
+.profile-phone-code__whatsapp:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--portal-accent) 60%, transparent);
+  outline-offset: 2px;
+}
+
+.profile-phone-form__button {
+  min-height: 2.65rem;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid transparent;
+  border-radius: 0.7rem;
+  color: #fff;
+  background: var(--portal-accent);
+  font: inherit;
+  font-size: 0.74rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.profile-phone-form__button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.profile-phone-form small {
+  color: var(--portal-muted);
+  font-size: 0.66rem;
+}
+
+.profile-phone-code {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0.9rem;
+  border: 1px solid color-mix(in srgb, var(--portal-accent) 28%, var(--portal-border));
+  border-radius: 0.85rem;
+  background: color-mix(in srgb, var(--portal-accent) 4%, var(--glass-bg));
+}
+
+.profile-phone-code__heading {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.profile-phone-code__icon {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.65rem;
+  color: var(--portal-accent);
+  background: color-mix(in srgb, var(--portal-accent) 10%, transparent);
+}
+
+.profile-phone-code__heading div {
+  display: grid;
+  gap: 0.12rem;
+}
+
+.profile-phone-code__heading small {
+  color: var(--portal-accent);
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.profile-phone-code__heading strong {
+  color: var(--portal-text);
+  font-size: 0.74rem;
+  line-height: 1.5;
+}
+
+.profile-phone-code__heading strong span {
+  color: var(--portal-accent);
+}
+
+.profile-phone-code__action {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.profile-phone-code output {
+  color: var(--portal-text);
+  font-size: 1.65rem;
+  font-weight: 850;
+  letter-spacing: 0.16em;
+}
+
+.profile-phone-code__whatsapp {
+  display: inline-flex;
+  min-height: 2.55rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid rgba(37, 211, 102, 0.3);
+  border-radius: 0.7rem;
+  color: #128c48;
+  background: rgba(37, 211, 102, 0.08);
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.profile-phone-code p {
+  margin: 0;
+  color: var(--portal-muted);
+  font-size: 0.68rem;
+  line-height: 1.5;
+}
+
 .profile-settings-actions {
   display: grid;
 }
@@ -359,6 +736,10 @@ body.light-mode .profile-settings-actions a:hover {
     align-items: flex-start;
   }
 
+  .profile-phone__heading {
+    align-items: flex-start;
+  }
+
   .profile-community__summary {
     grid-template-columns: 1fr;
   }
@@ -368,5 +749,31 @@ body.light-mode .profile-settings-actions a:hover {
   .profile-record-entry__heading {
     flex-direction: column;
     gap: 0.25rem;
+  }
+
+  .profile-phone__heading {
+    flex-direction: column;
+  }
+
+  .profile-phone__verified {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .profile-phone__actions {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
+
+  .profile-phone__disconnect {
+    min-width: max-content;
+  }
+
+  .profile-phone-code__action {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .profile-phone-code__whatsapp {
+    width: 100%;
   }
 }

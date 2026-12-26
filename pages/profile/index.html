@@ -49,6 +49,93 @@
           </dl>
         </section>
 
+        <section class="profile-section profile-phone" aria-labelledby="phone-verification-title" data-phone-verification>
+          <header class="profile-phone__heading">
+            <div class="profile-phone__identity">
+              <span class="profile-phone__icon" aria-hidden="true"><i class="fab fa-whatsapp"></i></span>
+              <div>
+                <p>Contact details</p>
+                <h2 id="phone-verification-title">WhatsApp phone number</h2>
+                <small>Link a number you can message to verify your account.</small>
+              </div>
+            </div>
+            <span class="profile-phone-status" data-phone-verification-status>Checking</span>
+          </header>
+          <p class="profile-phone-message" data-phone-verification-message role="status" aria-live="polite">
+            Checking your phone verification status…
+          </p>
+          <div class="profile-phone__verified" data-phone-verified-card hidden>
+            <span class="profile-phone__verified-icon" aria-hidden="true"><i class="fas fa-circle-check"></i></span>
+            <div class="profile-phone__verified-copy">
+              <small>Verified number</small>
+              <strong data-phone-verification-number></strong>
+              <small data-phone-verification-date></small>
+            </div>
+            <div class="profile-phone__actions">
+              <button type="button" class="profile-phone__change" data-phone-verification-change aria-controls="phone-verification-form" aria-expanded="false" hidden>
+                <i class="fas fa-pen" aria-hidden="true"></i><span>Change number</span>
+              </button>
+              <button type="button" class="profile-phone__disconnect" data-phone-verification-disconnect>
+                <i class="fas fa-link-slash" aria-hidden="true"></i><span>Disconnect number</span>
+              </button>
+            </div>
+          </div>
+          <form class="profile-phone-form" id="phone-verification-form" data-phone-verification-form hidden>
+            <label for="student-contact-phone" data-phone-verification-form-label>Verify a new number</label>
+            <div class="profile-phone-form__controls">
+              <input id="student-contact-phone" name="phoneNumber" type="tel" inputmode="tel" autocomplete="tel" placeholder="+256 7XX XXX XXX" maxlength="32" required>
+              <button type="submit" class="profile-phone-form__button" data-phone-verification-submit>
+                Verify number
+              </button>
+            </div>
+            <small>Include your country code. We’ll confirm you can send messages from this number.</small>
+          </form>
+          <div class="profile-phone-code" data-phone-verification-code hidden>
+            <div class="profile-phone-code__heading">
+              <span class="profile-phone-code__icon" aria-hidden="true"><i class="fas fa-paper-plane"></i></span>
+              <div>
+                <small>Next step</small>
+                <strong>Send a WhatsApp message to <span data-phone-verification-destination></span></strong>
+              </div>
+            </div>
+            <div class="profile-phone-code__action">
+              <output data-phone-verification-value aria-label="Phone verification code"></output>
+              <a class="profile-phone-code__whatsapp" data-phone-verification-whatsapp target="_blank" rel="noopener noreferrer" hidden>
+                <i class="fab fa-whatsapp" aria-hidden="true"></i><span>Open WhatsApp and send code</span>
+              </a>
+            </div>
+            <p>Code expires <time data-phone-verification-expiry></time>. Keep this page open to see when verification completes.</p>
+          </div>
+        </section>
+
+        <section class="profile-section" aria-labelledby="session-alternation-title" data-profile-alternation hidden>
+          <div class="profile-section__heading">
+            <div><p>Current semester</p><h2 id="session-alternation-title">Study session</h2></div>
+            <span data-profile-alternation-badge>Home session</span>
+          </div>
+          <dl class="profile-records">
+            <div><dt>Home session</dt><dd data-profile-home-session>Not available</dd></div>
+            <div><dt>Current session</dt><dd data-profile-current-session>Not available</dd></div>
+            <div><dt>Changes remaining</dt><dd data-profile-alternation-remaining>Not available</dd></div>
+            <div><dt>Latest change</dt><dd data-profile-alternation-latest>No changes recorded</dd></div>
+          </dl>
+        </section>
+
+        <section class="profile-section" aria-labelledby="session-change-title" data-profile-session-change hidden>
+          <div class="profile-section__heading">
+            <div><p>Session history</p><h2 id="session-change-title">Latest session change</h2></div>
+          </div>
+          <div class="profile-session-change">
+            <span class="profile-session-change__icon" aria-hidden="true">
+              <i class="fas fa-arrows-left-right"></i>
+            </span>
+            <div>
+              <strong data-profile-session-change-route>Day → Evening</strong>
+              <p data-profile-session-change-date>Most recent change</p>
+            </div>
+          </div>
+        </section>
+
         <section class="profile-section" aria-labelledby="account-settings-title">
           <div class="profile-section__heading">
             <div><p>Account</p><h2 id="account-settings-title">Preferences &amp; security</h2></div>

@@ -79,14 +79,20 @@
           </div>
         </section>
 
-        <section class="settings-section" aria-labelledby="alternate-title">
+        <section class="settings-section" aria-labelledby="alternate-title" data-alternation-settings hidden>
           <div class="settings-section__heading settings-section__heading--toggle">
-            <h2 id="alternate-title">Alternate</h2>
+            <div>
+              <p>Current semester</p>
+              <h2 id="alternate-title">Session alternation</h2>
+            </div>
             <label class="settings-switch">
-              <input type="checkbox" data-setting-alternate aria-labelledby="alternate-title">
+              <input type="checkbox" data-setting-alternate aria-label="Switch to the alternate study session" disabled>
               <span aria-hidden="true"></span>
             </label>
           </div>
+          <p class="settings-row__text" data-alternation-status role="status" aria-live="polite">
+            Checking session alternation availability…
+          </p>
         </section>
 
         <section class="settings-section" aria-labelledby="location-title">
